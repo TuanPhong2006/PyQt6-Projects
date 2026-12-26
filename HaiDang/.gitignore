@@ -1,0 +1,7 @@
+# Thư viện và file tạm của Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Dữ liệu riêng (tài khoản người dùng): app tự tạo lại khi chạy
+*.db

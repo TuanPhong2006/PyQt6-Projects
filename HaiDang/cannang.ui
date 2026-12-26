@@ -1,0 +1,500 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1260</width>
+    <height>712</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1260</width>
+    <height>712</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>1260</width>
+    <height>712</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>HaiDang - Theo dõi cân nặng</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow, QWidget#centralwidget {
+    background-color: #EEF6EE;
+}
+QLineEdit, QComboBox {
+    background-color: #FAFDFA;
+    color: #0F172A;
+    border: 1.5px solid #9AD9AE;
+    border-radius: 9px;
+    padding: 4px 12px;
+    font: 11pt "Segoe UI";
+}
+QLineEdit:focus, QComboBox:focus {
+    border: 1.5px solid #16A34A;
+    background-color: #FFFFFF;
+}
+QTableWidget {
+    background-color: #FFFFFF;
+    alternate-background-color: #FAFDFA;
+    border: 1px solid #DCEFE0;
+    border-radius: 12px;
+    gridline-color: #EFF7F0;
+    font: 10.5pt "Segoe UI";
+    color: #0F172A;
+    selection-background-color: #E3F6E7;
+    selection-color: #1B5E35;
+}
+QTableWidget::item {
+    padding: 5px;
+}
+QHeaderView::section {
+    background-color: #F1FAF3;
+    color: #1B5E35;
+    font: 600 10.5pt "Segoe UI";
+    padding: 10px 8px;
+    border: none;
+    border-bottom: 1.5px solid #C3E8CC;
+}
+QComboBox::drop-down {
+    border: none;
+    width: 30px;
+}
+QComboBox::down-arrow {
+    image: url(assets:arrow_down.svg);
+    width: 12px;
+    height: 8px;
+}
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    border: 1px solid #D3E9D8;
+    selection-background-color: #E3F6E7;
+    selection-color: #1B5E35;
+    outline: 0;
+}
+QScrollBar:vertical {
+    background: transparent;
+    width: 10px;
+    margin: 4px 2px;
+}
+QScrollBar::handle:vertical {
+    background: #C3E8CC;
+    border-radius: 3px;
+    min-height: 30px;
+}
+QScrollBar::handle:vertical:hover {
+    background: #9AD9AE;
+}
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
+    background: none;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QFrame" name="card_input">
+    <property name="geometry">
+     <rect>
+      <x>28</x>
+      <y>20</y>
+      <width>430</width>
+      <height>672</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QFrame#card_input {
+    background-color: #FFFFFF;
+    border: 1px solid #DCEFE0;
+    border-radius: 16px;
+}</string>
+    </property>
+    <widget class="QLabel" name="label_title">
+     <property name="geometry">
+      <rect>
+       <x>26</x>
+       <y>20</y>
+       <width>378</width>
+       <height>42</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: transparent;
+color: #1B5E35;
+font: 75 18pt "Segoe UI";
+font-weight: bold;</string>
+     </property>
+     <property name="text">
+      <string>Theo dõi cân nặng</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_weight">
+     <property name="geometry">
+      <rect>
+       <x>26</x>
+       <y>80</y>
+       <width>378</width>
+       <height>26</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: transparent;
+color: #1B5E35;
+font: 600 11.5pt "Segoe UI";</string>
+     </property>
+     <property name="text">
+      <string>Cân nặng hôm nay (kg)</string>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="lineEdit_weight">
+     <property name="geometry">
+      <rect>
+       <x>26</x>
+       <y>112</y>
+       <width>378</width>
+       <height>44</height>
+      </rect>
+     </property>
+     <property name="placeholderText">
+      <string>VD: 55,5</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="btn_save_weight">
+     <property name="geometry">
+      <rect>
+       <x>26</x>
+       <y>172</y>
+       <width>378</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="cursor">
+      <cursorShape>PointingHandCursor</cursorShape>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:0, stop:0 #16A34A, stop:1 #34C46A);
+    color: #FFFFFF;
+    font: 75 13pt "Segoe UI";
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+}
+QPushButton:hover {
+    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:0, stop:0 #0F766E, stop:1 #16A34A);
+}</string>
+     </property>
+     <property name="text">
+      <string>Lưu cân nặng</string>
+     </property>
+    </widget>
+    <widget class="QFrame" name="frame_stats">
+     <property name="geometry">
+      <rect>
+       <x>26</x>
+       <y>246</y>
+       <width>378</width>
+       <height>232</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QFrame#frame_stats {
+    background-color: #F1FAF3;
+    border: 1px solid #C3E8CC;
+    border-radius: 14px;
+}</string>
+     </property>
+     <widget class="QLabel" name="label_stats">
+      <property name="geometry">
+       <rect>
+        <x>16</x>
+        <y>12</y>
+        <width>346</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: transparent;
+color: #1B5E35;
+font: 700 12pt "Segoe UI";</string>
+      </property>
+      <property name="text">
+       <string>Tổng kết</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="lbl_first">
+      <property name="geometry">
+       <rect>
+        <x>16</x>
+        <y>48</y>
+        <width>346</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: transparent;
+color: #0F172A;
+font: 11pt "Segoe UI";</string>
+      </property>
+      <property name="text">
+       <string>Đầu tiên: —</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="lbl_latest">
+      <property name="geometry">
+       <rect>
+        <x>16</x>
+        <y>80</y>
+        <width>346</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: transparent;
+color: #0F172A;
+font: 11pt "Segoe UI";</string>
+      </property>
+      <property name="text">
+       <string>Gần nhất: —</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="lbl_change">
+      <property name="geometry">
+       <rect>
+        <x>16</x>
+        <y>112</y>
+        <width>346</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: transparent;
+color: #0F172A;
+font: 11pt "Segoe UI";</string>
+      </property>
+      <property name="text">
+       <string>Thay đổi: —</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="lbl_bmi_now">
+      <property name="geometry">
+       <rect>
+        <x>16</x>
+        <y>144</y>
+        <width>346</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: transparent;
+color: #0F172A;
+font: 11pt "Segoe UI";</string>
+      </property>
+      <property name="text">
+       <string>BMI hiện tại: —</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="lbl_stat_note">
+      <property name="geometry">
+       <rect>
+        <x>16</x>
+        <y>176</y>
+        <width>346</width>
+        <height>44</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: transparent;
+color: #475569;
+font: 9.5pt "Segoe UI";</string>
+      </property>
+      <property name="text">
+       <string>Mẹo: nên cân vào buổi sáng, trước khi ăn, để số đo chính xác hơn.</string>
+      </property>
+      <property name="wordWrap">
+       <bool>true</bool>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QPushButton" name="btn_back">
+     <property name="geometry">
+      <rect>
+       <x>26</x>
+       <y>608</y>
+       <width>378</width>
+       <height>46</height>
+      </rect>
+     </property>
+     <property name="cursor">
+      <cursorShape>PointingHandCursor</cursorShape>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    background-color: #FFFFFF;
+    color: #16A34A;
+    border: 1.5px solid #34C46A;
+    font: 75 12pt "Segoe UI";
+    font-weight: bold;
+    border-radius: 10px;
+}
+QPushButton:hover {
+    background-color: #E3F6E7;
+}</string>
+     </property>
+     <property name="text">
+      <string>Quay lại thực đơn</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QFrame" name="card_history">
+    <property name="geometry">
+     <rect>
+      <x>482</x>
+      <y>20</y>
+      <width>750</width>
+      <height>672</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QFrame#card_history {
+    background-color: #FFFFFF;
+    border: 1px solid #DCEFE0;
+    border-radius: 16px;
+}</string>
+    </property>
+    <widget class="QLabel" name="label_history">
+     <property name="geometry">
+      <rect>
+       <x>26</x>
+       <y>20</y>
+       <width>698</width>
+       <height>42</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: transparent;
+color: #16A34A;
+font: 75 18pt "Segoe UI";
+font-weight: bold;</string>
+     </property>
+     <property name="text">
+      <string>Lịch sử cân nặng</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="lbl_history_note">
+     <property name="geometry">
+      <rect>
+       <x>26</x>
+       <y>66</y>
+       <width>698</width>
+       <height>26</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: transparent;
+color: #475569;
+font: 10.5pt "Segoe UI";</string>
+     </property>
+     <property name="text">
+      <string>Mỗi ngày lưu 1 lần. Lưu lại trong cùng ngày sẽ ghi đè số cũ.</string>
+     </property>
+    </widget>
+    <widget class="QTableWidget" name="table_weights">
+     <property name="geometry">
+      <rect>
+       <x>26</x>
+       <y>100</y>
+       <width>698</width>
+       <height>492</height>
+      </rect>
+     </property>
+     <property name="editTriggers">
+      <set>QAbstractItemView::NoEditTriggers</set>
+     </property>
+     <property name="selectionMode">
+      <enum>QAbstractItemView::SingleSelection</enum>
+     </property>
+     <property name="selectionBehavior">
+      <enum>QAbstractItemView::SelectRows</enum>
+     </property>
+     <column>
+      <property name="text">
+       <string>Ngày</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Cân nặng</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Thay đổi</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>BMI</string>
+      </property>
+     </column>
+    </widget>
+    <widget class="QLabel" name="lbl_weight_count">
+     <property name="geometry">
+      <rect>
+       <x>26</x>
+       <y>612</y>
+       <width>400</width>
+       <height>34</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: transparent;
+color: #475569;
+font: 10.5pt "Segoe UI";</string>
+     </property>
+     <property name="text">
+      <string>Số lần cân: 0</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="btn_delete_weight">
+     <property name="geometry">
+      <rect>
+       <x>504</x>
+       <y>608</y>
+       <width>220</width>
+       <height>46</height>
+      </rect>
+     </property>
+     <property name="cursor">
+      <cursorShape>PointingHandCursor</cursorShape>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    background-color: #FEF2F2;
+    color: #DC2626;
+    border: 1.5px solid #F87171;
+    font: 75 11pt "Segoe UI";
+    font-weight: bold;
+    border-radius: 10px;
+}
+QPushButton:hover {
+    background-color: #FEE2E2;
+}</string>
+     </property>
+     <property name="text">
+      <string>- Xoá lần cân</string>
+     </property>
+    </widget>
+   </widget>
+  </widget>
+ </widget>
+ <resources />
+ <connections />
+</ui>

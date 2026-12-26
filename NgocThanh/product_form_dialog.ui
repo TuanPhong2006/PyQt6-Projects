@@ -1,0 +1,752 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ProductFormDialog</class>
+ <widget class="QDialog" name="ProductFormDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>720</width>
+    <height>540</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>720</width>
+    <height>540</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>720</width>
+    <height>540</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>NgocThanh — Thông Tin Sản Phẩm</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QDialog#ProductFormDialog {
+    background-color: #FFFFFF;
+    color: #0F172A;
+    font-family: "Segoe UI", "Inter", Arial, sans-serif;
+}
+
+QFrame#left_image_column {
+    background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+}
+
+QLabel#lbl_product_image_preview {
+    background-color: #FFFFFF;
+    border: 1px dashed #CBD5E1;
+    border-radius: 8px;
+    color: #64748B;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+QPushButton#btn_select_image {
+    background-color: #FFFFFF;
+    color: #0F172A;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QPushButton#btn_select_image:hover {
+    background-color: #EFF6FF;
+    color: #1D4ED8;
+    border: 1px solid #93C5FD;
+}
+
+QLabel#lbl_sku,
+QLabel#lbl_brand,
+QLabel#lbl_product_name,
+QLabel#lbl_category,
+QLabel#lbl_size,
+QLabel#lbl_color,
+QLabel#lbl_stock,
+QLabel#lbl_cost_price,
+QLabel#lbl_sell_price,
+QLabel#lbl_description {
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+    background-color: transparent;
+}
+
+QLineEdit#input_sku,
+QLineEdit#input_product_name,
+QLineEdit#input_size,
+QLineEdit#input_color,
+QComboBox#combo_brand,
+QComboBox#combo_category,
+QSpinBox#spin_stock,
+QSpinBox#spin_cost_price,
+QSpinBox#spin_sell_price,
+QTextEdit#text_description {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 6px 10px;
+    color: #0F172A;
+    font-size: 13px;
+}
+
+QLineEdit#input_sku:focus,
+QLineEdit#input_product_name:focus,
+QLineEdit#input_size:focus,
+QLineEdit#input_color:focus,
+QComboBox#combo_brand:focus,
+QComboBox#combo_brand:on,
+QComboBox#combo_category:focus,
+QComboBox#combo_category:on,
+QSpinBox#spin_stock:focus,
+QSpinBox#spin_cost_price:focus,
+QSpinBox#spin_sell_price:focus,
+QTextEdit#text_description:focus {
+    border: 1.5px solid #2563EB;
+}
+
+QComboBox#combo_brand::drop-down,
+QComboBox#combo_category::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 26px;
+    border: none;
+    background-color: transparent;
+}
+
+QComboBox#combo_brand QAbstractItemView,
+QComboBox#combo_category QAbstractItemView {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    color: #0F172A;
+    selection-background-color: #EFF6FF;
+    selection-color: #0F172A;
+    outline: none;
+}
+
+QFrame#dialog_footer_bar {
+    background-color: #F8FAFC;
+    border: none;
+    border-top: 1px solid #E2E8F0;
+}
+
+QPushButton#btn_cancel {
+    background-color: #FFFFFF;
+    color: #334155;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QPushButton#btn_cancel:hover {
+    background-color: #F1F5F9;
+    border: 1px solid #94A3B8;
+}
+
+QPushButton#btn_save_product {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QPushButton#btn_save_product:hover {
+    background-color: #1D4ED8;
+}</string>
+  </property>
+  <layout class="QVBoxLayout" name="dialog_root_layout" stretch="1,0">
+   <property name="spacing">
+    <number>0</number>
+   </property>
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>0</number>
+   </property>
+   <item>
+    <layout class="QHBoxLayout" name="dialog_body_layout" stretch="0,1">
+     <property name="spacing">
+      <number>20</number>
+     </property>
+     <property name="leftMargin">
+      <number>24</number>
+     </property>
+     <property name="topMargin">
+      <number>22</number>
+     </property>
+     <property name="rightMargin">
+      <number>24</number>
+     </property>
+     <property name="bottomMargin">
+      <number>18</number>
+     </property>
+     <item>
+      <widget class="QFrame" name="left_image_column">
+       <property name="minimumSize">
+        <size>
+         <width>220</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>220</width>
+         <height>16777215</height>
+        </size>
+       </property>
+       <property name="frameShape">
+        <enum>QFrame::NoFrame</enum>
+       </property>
+       <layout class="QVBoxLayout" name="left_image_layout">
+        <property name="spacing">
+         <number>12</number>
+        </property>
+        <property name="leftMargin">
+         <number>14</number>
+        </property>
+        <property name="topMargin">
+         <number>14</number>
+        </property>
+        <property name="rightMargin">
+         <number>14</number>
+        </property>
+        <property name="bottomMargin">
+         <number>14</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="lbl_product_image_preview">
+          <property name="minimumSize">
+           <size>
+            <width>190</width>
+            <height>190</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>190</width>
+            <height>190</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>Ảnh sản phẩm</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btn_select_image">
+          <property name="minimumSize">
+           <size>
+            <width>190</width>
+            <height>36</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>190</width>
+            <height>36</height>
+           </size>
+          </property>
+          <property name="cursor">
+           <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="text">
+           <string>Chọn ảnh từ máy...</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="left_image_bottom_spacer">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <layout class="QGridLayout" name="form_grid_layout" columnstretch="1,1">
+       <property name="horizontalSpacing">
+        <number>14</number>
+       </property>
+       <property name="verticalSpacing">
+        <number>10</number>
+       </property>
+       <item row="0" column="0">
+        <layout class="QVBoxLayout" name="field_sku_layout">
+         <property name="spacing">
+          <number>4</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="lbl_sku">
+           <property name="text">
+            <string>Mã SKU</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="input_sku">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>34</height>
+            </size>
+           </property>
+           <property name="placeholderText">
+            <string>VD: SP-NIKE-001</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item row="0" column="1">
+        <layout class="QVBoxLayout" name="field_brand_layout">
+         <property name="spacing">
+          <number>4</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="lbl_brand">
+           <property name="text">
+            <string>Thương hiệu</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="combo_brand">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>34</height>
+            </size>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <item>
+            <property name="text">
+             <string>Nike</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Adidas</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Yonex</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Lining</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Decathlon</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Khác</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item row="1" column="0" colspan="2">
+        <layout class="QVBoxLayout" name="field_name_layout">
+         <property name="spacing">
+          <number>4</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="lbl_product_name">
+           <property name="text">
+            <string>Tên sản phẩm</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="input_product_name">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>34</height>
+            </size>
+           </property>
+           <property name="placeholderText">
+            <string>Nhập tên sản phẩm dụng cụ / trang phục thể thao</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item row="2" column="0">
+        <layout class="QVBoxLayout" name="field_category_layout">
+         <property name="spacing">
+          <number>4</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="lbl_category">
+           <property name="text">
+            <string>Danh mục</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="combo_category">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>34</height>
+            </size>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <item>
+            <property name="text">
+             <string>Giày thể thao</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Quần áo tập</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Vợt &amp; Bóng</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Phụ kiện Gym</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item row="2" column="1">
+        <layout class="QVBoxLayout" name="field_size_layout">
+         <property name="spacing">
+          <number>4</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="lbl_size">
+           <property name="text">
+            <string>Size / Kích cỡ</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="input_size">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>34</height>
+            </size>
+           </property>
+           <property name="placeholderText">
+            <string>VD: 40, 41, 42 hoặc L, XL</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item row="3" column="0">
+        <layout class="QVBoxLayout" name="field_color_layout">
+         <property name="spacing">
+          <number>4</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="lbl_color">
+           <property name="text">
+            <string>Màu sắc</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="input_color">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>34</height>
+            </size>
+           </property>
+           <property name="placeholderText">
+            <string>VD: Đen, Trắng, Xanh Navy</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item row="3" column="1">
+        <layout class="QVBoxLayout" name="field_stock_layout">
+         <property name="spacing">
+          <number>4</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="lbl_stock">
+           <property name="text">
+            <string>Số lượng tồn kho</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QSpinBox" name="spin_stock">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>34</height>
+            </size>
+           </property>
+           <property name="maximum">
+            <number>100000</number>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item row="4" column="0">
+        <layout class="QVBoxLayout" name="field_cost_layout">
+         <property name="spacing">
+          <number>4</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="lbl_cost_price">
+           <property name="text">
+            <string>Giá nhập</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QSpinBox" name="spin_cost_price">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>34</height>
+            </size>
+           </property>
+           <property name="suffix">
+            <string> đ</string>
+           </property>
+           <property name="maximum">
+            <number>999999999</number>
+           </property>
+           <property name="singleStep">
+            <number>10000</number>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item row="4" column="1">
+        <layout class="QVBoxLayout" name="field_sell_layout">
+         <property name="spacing">
+          <number>4</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="lbl_sell_price">
+           <property name="text">
+            <string>Giá bán lẻ</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QSpinBox" name="spin_sell_price">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>34</height>
+            </size>
+           </property>
+           <property name="suffix">
+            <string> đ</string>
+           </property>
+           <property name="maximum">
+            <number>999999999</number>
+           </property>
+           <property name="singleStep">
+            <number>10000</number>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item row="5" column="0" colspan="2">
+        <layout class="QVBoxLayout" name="field_description_layout">
+         <property name="spacing">
+          <number>4</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="lbl_description">
+           <property name="text">
+            <string>Mô tả chất liệu / thông số</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QTextEdit" name="text_description">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>65</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>16777215</width>
+             <height>65</height>
+            </size>
+           </property>
+           <property name="placeholderText">
+            <string>Nhập chất liệu, thông số kỹ thuật sản phẩm...</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QFrame" name="dialog_footer_bar">
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>60</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>16777215</width>
+       <height>60</height>
+      </size>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <layout class="QHBoxLayout" name="dialog_footer_layout">
+      <property name="spacing">
+       <number>10</number>
+      </property>
+      <property name="leftMargin">
+       <number>24</number>
+      </property>
+      <property name="topMargin">
+       <number>12</number>
+      </property>
+      <property name="rightMargin">
+       <number>24</number>
+      </property>
+      <property name="bottomMargin">
+       <number>12</number>
+      </property>
+      <item>
+       <spacer name="footer_left_spacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btn_cancel">
+        <property name="minimumSize">
+         <size>
+          <width>96</width>
+          <height>36</height>
+         </size>
+        </property>
+        <property name="cursor">
+         <cursorShape>PointingHandCursor</cursorShape>
+        </property>
+        <property name="text">
+         <string>Hủy</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btn_save_product">
+        <property name="minimumSize">
+         <size>
+          <width>136</width>
+          <height>36</height>
+         </size>
+        </property>
+        <property name="cursor">
+         <cursorShape>PointingHandCursor</cursorShape>
+        </property>
+        <property name="text">
+         <string>Lưu Sản Phẩm</string>
+        </property>
+        <property name="default">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <tabstops>
+  <tabstop>input_sku</tabstop>
+  <tabstop>combo_brand</tabstop>
+  <tabstop>input_product_name</tabstop>
+  <tabstop>combo_category</tabstop>
+  <tabstop>input_size</tabstop>
+  <tabstop>input_color</tabstop>
+  <tabstop>spin_stock</tabstop>
+  <tabstop>spin_cost_price</tabstop>
+  <tabstop>spin_sell_price</tabstop>
+  <tabstop>text_description</tabstop>
+  <tabstop>btn_select_image</tabstop>
+  <tabstop>btn_cancel</tabstop>
+  <tabstop>btn_save_product</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>

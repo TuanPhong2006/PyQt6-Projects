@@ -1,0 +1,1101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>OrderTrackingPage</class>
+ <widget class="QWidget" name="OrderTrackingPage">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>720</width>
+    <height>760</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>680</width>
+    <height>700</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>SnackVibe — Theo dõi đơn hàng</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#OrderTrackingPage {
+    background-color: #F8F6F2;
+    font-family: "Nunito", "Segoe UI", sans-serif;
+    color: #1E1E24;
+}
+
+/* Top Header */
+QLabel#lbl_order_id {
+    color: #1E1E24;
+    font-size: 20px;
+    font-weight: 800;
+    background: transparent;
+}
+
+QLabel#lbl_order_status {
+    background-color: #FFF0E8;
+    color: #FF6B35;
+    border: 1px solid #FFD8C4;
+    border-radius: 12px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+QPushButton#btn_support {
+    background-color: #FFFFFF;
+    color: #1E1E24;
+    border: 1px solid #ECE8E0;
+    border-radius: 16px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+QPushButton#btn_support:hover {
+    background-color: #FFF5EE;
+    border: 1px solid #FF6B35;
+    color: #FF6B35;
+}
+
+QPushButton#btn_support:pressed {
+    background-color: #FF6B35;
+    color: #FFFFFF;
+}
+
+/* White Rounded Cards */
+QFrame[whiteCard="true"] {
+    background-color: #FFFFFF;
+    border: 1px solid #ECE8E0;
+    border-radius: 16px;
+}
+
+/* Horizontal Stepper ProgressBar */
+QProgressBar#progress_order {
+    background-color: #F2EEE7;
+    border: none;
+    border-radius: 6px;
+    min-height: 12px;
+    max-height: 12px;
+}
+
+QProgressBar#progress_order::chunk {
+    background-color: #FF6B35;
+    border-radius: 6px;
+}
+
+QLabel[stepDone="true"] {
+    color: #1E1E24;
+    font-size: 12px;
+    font-weight: 800;
+    background: transparent;
+}
+
+QLabel[stepCurrent="true"] {
+    color: #FF6B35;
+    font-size: 12px;
+    font-weight: 800;
+    background: transparent;
+}
+
+QLabel[stepPending="true"] {
+    color: #8C867E;
+    font-size: 12px;
+    font-weight: 600;
+    background: transparent;
+}
+
+QLabel[stepTime="true"] {
+    color: #7A7A85;
+    font-size: 11px;
+    font-weight: 600;
+    background: transparent;
+}
+
+/* Left Simulated Map Area (60%) */
+QFrame#map_frame {
+    background-color: #EBF3F5;
+    border: 1px solid #DCE6E8;
+    border-radius: 16px;
+}
+
+QLabel#lbl_eta_badge {
+    background-color: #FFFFFF;
+    color: #1E1E24;
+    border: 1px solid #DCE6E8;
+    border-radius: 14px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+QLabel#lbl_map_distance {
+    background-color: #FF6B35;
+    color: #FFFFFF;
+    border-radius: 12px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+QFrame#map_route_box {
+    background-color: rgba(255, 255, 255, 0.78);
+    border: 1px solid #DCE6E8;
+    border-radius: 16px;
+}
+
+QLabel#lbl_store_pin {
+    background-color: #FFFFFF;
+    border: 2px solid #FFB800;
+    border-radius: 23px;
+    font-size: 20px;
+}
+
+QLabel#lbl_rider_pin {
+    background-color: #FF6B35;
+    color: #FFFFFF;
+    border: 3px solid #FFFFFF;
+    border-radius: 26px;
+    font-size: 24px;
+}
+
+QLabel#lbl_customer_pin {
+    background-color: #1E1E24;
+    color: #FFFFFF;
+    border: 2px solid #FFB800;
+    border-radius: 23px;
+    font-size: 20px;
+}
+
+QFrame[dashedRoute="true"] {
+    background: transparent;
+    border: none;
+    border-top: 3px dashed #FF6B35;
+    min-height: 4px;
+    max-height: 4px;
+}
+
+QLabel[pinLabel="true"] {
+    color: #1E1E24;
+    font-size: 11px;
+    font-weight: 700;
+    background: transparent;
+}
+
+QLabel#lbl_route_street {
+    color: #5E6B70;
+    font-size: 11px;
+    font-weight: 600;
+    background: transparent;
+}
+
+/* Right Column: Driver Card */
+QLabel#lbl_driver_avatar {
+    background-color: #FFEAD8;
+    border: 2px solid #FFF5EB;
+    border-radius: 24px;
+    font-size: 24px;
+}
+
+QLabel#lbl_driver_name {
+    color: #1E1E24;
+    font-size: 14px;
+    font-weight: 800;
+    background: transparent;
+}
+
+QLabel#lbl_driver_rating {
+    background-color: #FFF3D1;
+    color: #B86B00;
+    border-radius: 8px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+QLabel#lbl_driver_plate {
+    color: #7A7A85;
+    font-size: 11px;
+    font-weight: 700;
+    background: transparent;
+}
+
+QPushButton#btn_call_driver {
+    background-color: #F8F6F2;
+    color: #1E1E24;
+    border: 1px solid #ECE8E0;
+    border-radius: 16px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+QPushButton#btn_call_driver:hover {
+    background-color: #FFF3D1;
+    border: 1px solid #FFB800;
+}
+
+QPushButton#btn_call_driver:pressed {
+    background-color: #FFB800;
+}
+
+QPushButton#btn_chat_driver {
+    background-color: #FF6B35;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 16px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+QPushButton#btn_chat_driver:hover {
+    background-color: #FFB800;
+    color: #1E1E24;
+}
+
+QPushButton#btn_chat_driver:pressed {
+    background-color: #D94E1F;
+    color: #FFFFFF;
+}
+
+/* Right Column: Order Details Card */
+QLabel#lbl_order_details_title {
+    color: #1E1E24;
+    font-size: 14px;
+    font-weight: 800;
+    background: transparent;
+}
+
+QLabel[orderItemName="true"] {
+    color: #1E1E24;
+    font-size: 12px;
+    font-weight: 600;
+    background: transparent;
+}
+
+QLabel[orderItemPrice="true"] {
+    color: #4A4A55;
+    font-size: 12px;
+    font-weight: 700;
+    background: transparent;
+}
+
+QFrame#order_divider {
+    background-color: #ECE8E0;
+    border: none;
+    min-height: 1px;
+    max-height: 1px;
+}
+
+QLabel#lbl_total_paid {
+    background-color: #FFF0E8;
+    color: #FF6B35;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 800;
+}</string>
+  </property>
+  <layout class="QVBoxLayout" name="page_root_layout">
+   <property name="spacing">
+    <number>14</number>
+   </property>
+   <property name="leftMargin">
+    <number>22</number>
+   </property>
+   <property name="topMargin">
+    <number>18</number>
+   </property>
+   <property name="rightMargin">
+    <number>22</number>
+   </property>
+   <property name="bottomMargin">
+    <number>18</number>
+   </property>
+
+   <!-- TOP HEADER -->
+   <item>
+    <layout class="QHBoxLayout" name="top_header_layout">
+     <property name="spacing">
+      <number>12</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="lbl_order_id">
+       <property name="text">
+        <string>Đơn hàng #SV202688</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="lbl_order_status">
+       <property name="text">
+        <string>● Đang giao tới bạn</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="header_spacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_support">
+       <property name="text">
+        <string>🎧 Hỗ trợ</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+
+   <!-- HORIZONTAL STEPPER CARD -->
+   <item>
+    <widget class="QFrame" name="stepper_card">
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <property name="whiteCard" stdset="0">
+      <bool>true</bool>
+     </property>
+     <layout class="QVBoxLayout" name="stepper_card_layout">
+      <property name="spacing">
+       <number>12</number>
+      </property>
+      <property name="leftMargin">
+       <number>18</number>
+      </property>
+      <property name="topMargin">
+       <number>16</number>
+      </property>
+      <property name="rightMargin">
+       <number>18</number>
+      </property>
+      <property name="bottomMargin">
+       <number>16</number>
+      </property>
+      <item>
+       <widget class="QProgressBar" name="progress_order">
+        <property name="value">
+         <number>75</number>
+        </property>
+        <property name="textVisible">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="milestones_layout">
+        <property name="spacing">
+         <number>8</number>
+        </property>
+
+        <item>
+         <layout class="QVBoxLayout" name="milestone_1_layout">
+          <property name="spacing">
+           <number>2</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lbl_step_title_1">
+            <property name="text">
+             <string>1. Đã xác nhận</string>
+            </property>
+            <property name="stepDone" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lbl_step_time_1">
+            <property name="text">
+             <string>10:05</string>
+            </property>
+            <property name="stepTime" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+
+        <item>
+         <layout class="QVBoxLayout" name="milestone_2_layout">
+          <property name="spacing">
+           <number>2</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lbl_step_title_2">
+            <property name="text">
+             <string>2. Quán đang chuẩn bị</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+            <property name="stepDone" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lbl_step_time_2">
+            <property name="text">
+             <string>10:10</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+            <property name="stepTime" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+
+        <item>
+         <layout class="QVBoxLayout" name="milestone_3_layout">
+          <property name="spacing">
+           <number>2</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lbl_step_title_3">
+            <property name="text">
+             <string>3. Tài xế đang giao</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+            <property name="stepCurrent" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lbl_step_time_3">
+            <property name="text">
+             <string>10:18</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+            <property name="stepTime" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+
+        <item>
+         <layout class="QVBoxLayout" name="milestone_4_layout">
+          <property name="spacing">
+           <number>2</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lbl_step_title_4">
+            <property name="text">
+             <string>4. Giao thành công</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignRight|Qt::AlignVCenter</set>
+            </property>
+            <property name="stepPending" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lbl_step_time_4">
+            <property name="text">
+             <string>Dự kiến 10:28</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignRight|Qt::AlignVCenter</set>
+            </property>
+            <property name="stepTime" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- 2-COLUMN BOTTOM SECTION (60% MAP / 40% DRIVER & ORDER INFO) -->
+   <item>
+    <layout class="QHBoxLayout" name="bottom_split_layout" stretch="60,40">
+     <property name="spacing">
+      <number>14</number>
+     </property>
+
+     <!-- LEFT: SIMULATED MAP AREA (60%) -->
+     <item>
+      <widget class="QFrame" name="map_frame">
+       <property name="frameShape">
+        <enum>QFrame::NoFrame</enum>
+       </property>
+       <layout class="QVBoxLayout" name="map_layout">
+        <property name="spacing">
+         <number>12</number>
+        </property>
+        <property name="leftMargin">
+         <number>16</number>
+        </property>
+        <property name="topMargin">
+         <number>16</number>
+        </property>
+        <property name="rightMargin">
+         <number>16</number>
+        </property>
+        <property name="bottomMargin">
+         <number>16</number>
+        </property>
+
+        <item>
+         <layout class="QHBoxLayout" name="map_overlay_top">
+          <item>
+           <widget class="QLabel" name="lbl_eta_badge">
+            <property name="text">
+             <string>🕒 Dự kiến đến trong 10 phút</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="map_overlay_spacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>10</width>
+              <height>10</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QLabel" name="lbl_map_distance">
+            <property name="text">
+             <string>1.2 km</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+
+        <item>
+         <spacer name="map_top_spacer">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+
+        <!-- Visual Route Card -->
+        <item>
+         <widget class="QFrame" name="map_route_box">
+          <property name="frameShape">
+           <enum>QFrame::NoFrame</enum>
+          </property>
+          <layout class="QVBoxLayout" name="map_route_box_layout">
+           <property name="spacing">
+            <number>12</number>
+           </property>
+           <property name="leftMargin">
+            <number>16</number>
+           </property>
+           <property name="topMargin">
+            <number>18</number>
+           </property>
+           <property name="rightMargin">
+            <number>16</number>
+           </property>
+           <property name="bottomMargin">
+            <number>16</number>
+           </property>
+           <item>
+            <layout class="QHBoxLayout" name="route_icons_row">
+             <property name="spacing">
+              <number>8</number>
+             </property>
+             <item>
+              <layout class="QVBoxLayout" name="store_pin_col">
+               <property name="spacing">
+                <number>5</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="lbl_store_pin">
+                 <property name="minimumSize">
+                  <size>
+                   <width>46</width>
+                   <height>46</height>
+                  </size>
+                 </property>
+                 <property name="maximumSize">
+                  <size>
+                   <width>46</width>
+                   <height>46</height>
+                  </size>
+                 </property>
+                 <property name="text">
+                  <string>🏪</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignCenter</set>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lbl_store_pin_text">
+                 <property name="text">
+                  <string>Quán</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignCenter</set>
+                 </property>
+                 <property name="pinLabel" stdset="0">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+
+             <item>
+              <widget class="QFrame" name="route_line_left">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="frameShape">
+                <enum>QFrame::NoFrame</enum>
+               </property>
+               <property name="dashedRoute" stdset="0">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+
+             <item>
+              <layout class="QVBoxLayout" name="rider_pin_col">
+               <property name="spacing">
+                <number>5</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="lbl_rider_pin">
+                 <property name="minimumSize">
+                  <size>
+                   <width>52</width>
+                   <height>52</height>
+                  </size>
+                 </property>
+                 <property name="maximumSize">
+                  <size>
+                   <width>52</width>
+                   <height>52</height>
+                  </size>
+                 </property>
+                 <property name="text">
+                  <string>🛵</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignCenter</set>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lbl_rider_pin_text">
+                 <property name="text">
+                  <string>Tài xế</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignCenter</set>
+                 </property>
+                 <property name="pinLabel" stdset="0">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+
+             <item>
+              <widget class="QFrame" name="route_line_right">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="frameShape">
+                <enum>QFrame::NoFrame</enum>
+               </property>
+               <property name="dashedRoute" stdset="0">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+
+             <item>
+              <layout class="QVBoxLayout" name="customer_pin_col">
+               <property name="spacing">
+                <number>5</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="lbl_customer_pin">
+                 <property name="minimumSize">
+                  <size>
+                   <width>46</width>
+                   <height>46</height>
+                  </size>
+                 </property>
+                 <property name="maximumSize">
+                  <size>
+                   <width>46</width>
+                   <height>46</height>
+                  </size>
+                 </property>
+                 <property name="text">
+                  <string>📍</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignCenter</set>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lbl_customer_pin_text">
+                 <property name="text">
+                  <string>Bạn</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignCenter</set>
+                 </property>
+                 <property name="pinLabel" stdset="0">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QLabel" name="lbl_route_street">
+             <property name="text">
+              <string>Đang di chuyển trên đường Lê Duẩn → Giao tại 123 Lê Duẩn, TP. Vinh</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+
+        <item>
+         <spacer name="map_bottom_spacer">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
+     </item>
+
+     <!-- RIGHT: DRIVER & ORDER INFO (40%) -->
+     <item>
+      <layout class="QVBoxLayout" name="right_info_layout">
+       <property name="spacing">
+        <number>14</number>
+       </property>
+
+       <!-- Driver Card -->
+       <item>
+        <widget class="QFrame" name="driver_card">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="whiteCard" stdset="0">
+          <bool>true</bool>
+         </property>
+         <layout class="QVBoxLayout" name="driver_card_layout">
+          <property name="spacing">
+           <number>12</number>
+          </property>
+          <property name="leftMargin">
+           <number>16</number>
+          </property>
+          <property name="topMargin">
+           <number>16</number>
+          </property>
+          <property name="rightMargin">
+           <number>16</number>
+          </property>
+          <property name="bottomMargin">
+           <number>16</number>
+          </property>
+          <item>
+           <layout class="QHBoxLayout" name="driver_top_row">
+            <property name="spacing">
+             <number>12</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lbl_driver_avatar">
+              <property name="minimumSize">
+               <size>
+                <width>48</width>
+                <height>48</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>48</width>
+                <height>48</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>👨🏻</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QVBoxLayout" name="driver_meta_col">
+              <property name="spacing">
+               <number>4</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="lbl_driver_name">
+                <property name="text">
+                 <string>Nguyễn Văn A</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="driver_rating_row">
+                <property name="spacing">
+                 <number>8</number>
+                </property>
+                <item>
+                 <widget class="QLabel" name="lbl_driver_rating">
+                  <property name="text">
+                   <string>4.95 ★</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="lbl_driver_plate">
+                  <property name="text">
+                   <string>37B2-123.45</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="driver_rating_spacer">
+                  <property name="orientation">
+                   <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>10</width>
+                    <height>10</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="driver_actions_row">
+            <property name="spacing">
+             <number>10</number>
+            </property>
+            <item>
+             <widget class="QPushButton" name="btn_call_driver">
+              <property name="text">
+               <string>📞 Gọi điện</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btn_chat_driver">
+              <property name="text">
+               <string>💬 Nhắn tin</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- Order Details Card -->
+       <item>
+        <widget class="QFrame" name="order_details_card">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="whiteCard" stdset="0">
+          <bool>true</bool>
+         </property>
+         <layout class="QVBoxLayout" name="order_details_layout">
+          <property name="spacing">
+           <number>10</number>
+          </property>
+          <property name="leftMargin">
+           <number>16</number>
+          </property>
+          <property name="topMargin">
+           <number>16</number>
+          </property>
+          <property name="rightMargin">
+           <number>16</number>
+          </property>
+          <property name="bottomMargin">
+           <number>16</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="lbl_order_details_title">
+            <property name="text">
+             <string>Chi tiết món đã đặt</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="order_item_1_row">
+            <item>
+             <widget class="QLabel" name="lbl_order_item_1">
+              <property name="text">
+               <string>2x Trà sữa trân châu</string>
+              </property>
+              <property name="orderItemName" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_order_item_price_1">
+              <property name="text">
+               <string>60.000đ</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignRight|Qt::AlignVCenter</set>
+              </property>
+              <property name="orderItemPrice" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="order_item_2_row">
+            <item>
+             <widget class="QLabel" name="lbl_order_item_2">
+              <property name="text">
+               <string>1x Bánh tráng trộn</string>
+              </property>
+              <property name="orderItemName" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_order_item_price_2">
+              <property name="text">
+               <string>35.000đ</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignRight|Qt::AlignVCenter</set>
+              </property>
+              <property name="orderItemPrice" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QFrame" name="order_divider">
+            <property name="frameShape">
+             <enum>QFrame::NoFrame</enum>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lbl_total_paid">
+            <property name="text">
+             <string>95.000đ • Đã thanh toán MoMo</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <item>
+        <spacer name="right_bottom_spacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

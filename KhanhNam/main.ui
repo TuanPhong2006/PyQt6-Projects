@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainForm</class>
+ <widget class="QWidget" name="MainForm">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1100</width><height>720</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>🎬 Movie Zone - Quản lý phim</string>
+  </property>
+  <property name="styleSheet">
+   <string>/* ===== PHONG CÁCH RẠP CHIẾU PHIM: nền tối, rèm đỏ, viền vàng kim ===== */
+#MainForm { background-color: #0d0d0d; }
+QWidget { font: 10pt "Segoe UI"; color: #f5e6c8; }
+QLabel { background: transparent; }
+
+/* ----- Thanh tiêu đề = rèm nhung đỏ ----- */
+#frmHeader { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #3d0000, stop:0.08 #8b0000, stop:0.16 #3d0000, stop:0.24 #8b0000, stop:0.32 #3d0000, stop:0.40 #8b0000, stop:0.48 #3d0000, stop:0.56 #8b0000, stop:0.64 #3d0000, stop:0.72 #8b0000, stop:0.80 #3d0000, stop:0.88 #8b0000, stop:1 #3d0000); border-bottom: 3px solid #d4af37; }
+#lblWelcome { color: #ffd54f; font: bold 14pt "Segoe UI"; }
+#btnLogout { background-color: transparent; color: #ffd54f; border: 2px solid #ffd54f; border-radius: 18px; font-weight: bold; }
+#btnLogout:hover { background-color: #ffd54f; color: #3d0000; }
+#btnNavPhim, #btnNavYeuThich, #btnNavThongKe, #btnNavTaiKhoan { background: transparent; color: #f5e6c8; border: none; border-radius: 18px; }
+#btnNavPhim:hover, #btnNavYeuThich:hover, #btnNavThongKe:hover, #btnNavTaiKhoan:hover { background-color: rgba(255, 213, 79, 50); }
+#btnNavPhim:checked, #btnNavYeuThich:checked, #btnNavThongKe:checked, #btnNavTaiKhoan:checked { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #f9d976, stop:1 #e6a817); color: #1a1a1a; }
+
+/* ----- 4 thẻ thống kê như 4 tấm vé xem phim ----- */
+#card1 { background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #7f0000, stop:1 #d32f2f); border: 2px solid #d4af37; border-radius: 16px; }
+#card2 { background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #7a5c00, stop:1 #c9a227); border: 2px solid #ffd54f; border-radius: 16px; }
+#card3 { background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #1a1a1a, stop:1 #3a3a3a); border: 2px solid #d4af37; border-radius: 16px; }
+#card4 { background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #3b0a45, stop:1 #7b1fa2); border: 2px solid #d4af37; border-radius: 16px; }
+#card1 QLabel, #card2 QLabel, #card3 QLabel, #card4 QLabel { color: #fff8e1; }
+
+/* ----- Các khung: màu đen, viền vàng kim ----- */
+#frmNhap, #frmTheLoai, #frmTop, #frmTaiKhoan { background-color: #161616; border: 2px solid #d4af37; border-radius: 16px; }
+
+/* ----- Ô nhập ----- */
+QLineEdit, QComboBox, QSpinBox { background-color: #1e1e1e; color: #ffffff; border: 2px solid #5d4a1f; border-radius: 8px; padding: 3px 8px; }
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus { border: 2px solid #ffd54f; background-color: #262626; }
+QComboBox QAbstractItemView { background-color: #1e1e1e; color: #ffffff; selection-background-color: #d4af37; selection-color: #1a1a1a; }
+QSpinBox::up-button, QSpinBox::down-button { width: 22px; border: none; background-color: #5d4a1f; }
+QSpinBox::up-button { border-top-right-radius: 6px; }
+QSpinBox::down-button { border-bottom-right-radius: 6px; }
+
+/* ----- Nút bấm ----- */
+QPushButton { color: white; border: none; border-radius: 10px; font: bold 10pt "Segoe UI"; padding: 6px; }
+QPushButton:hover { border: 2px solid #fff8e1; }
+#btnThem, #btnTimKiem, #btnDoiMk { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #f9d976, stop:1 #e6a817); color: #1a1a1a; }
+#btnSua { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #e65100, stop:1 #ff9800); }
+#btnXoa { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #7f0000, stop:1 #d32f2f); }
+#btnLamMoi { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #333333, stop:1 #5a5a5a); }
+#btnYeuThich, #btnBoThich { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #880e4f, stop:1 #e91e63); }
+
+/* ----- Bảng: nền tối, tiêu đề đỏ nhung chữ vàng ----- */
+QTableWidget { background-color: #141414; alternate-background-color: #1c1c1c; color: #f5e6c8; border: 2px solid #d4af37; border-radius: 12px; gridline-color: #2e2e2e; selection-background-color: #d4af37; selection-color: #1a1a1a; }
+QHeaderView::section { background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #b71c1c, stop:1 #5c0000); color: #ffd54f; font-weight: bold; padding: 6px; border: none; }
+QTableCornerButton::section { background-color: #5c0000; }
+QScrollBar:vertical { background-color: #1a1a1a; width: 12px; border: none; }
+QScrollBar::handle:vertical { background-color: #d4af37; border-radius: 5px; min-height: 30px; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0px; }
+
+/* ----- Thanh biểu đồ ở trang Thống kê ----- */
+QProgressBar { border: 1px solid #3a3a3a; border-radius: 10px; background-color: #222222; color: #ffffff; text-align: center; font-weight: bold; }
+QProgressBar::chunk { border-radius: 10px; }
+#barTL0::chunk { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #7f0000, stop:1 #ff5252); }
+#barTL1::chunk { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #c79100, stop:1 #ffd54f); }
+#barTL2::chunk { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #880e4f, stop:1 #f06292); }
+#barTL3::chunk { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #4a148c, stop:1 #9575cd); }
+#barTL4::chunk { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #1b5e20, stop:1 #66bb6a); }
+#barTL5::chunk { background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #01579b, stop:1 #4fc3f7); }</string>
+  </property>
+
+  <!-- ================= THANH TIÊU ĐỀ + MENU ================= -->
+  <widget class="QFrame" name="frmHeader">
+   <property name="geometry"><rect><x>0</x><y>0</y><width>1100</width><height>70</height></rect></property>
+   <widget class="QLabel" name="lblWelcome">
+    <property name="geometry"><rect><x>20</x><y>12</y><width>300</width><height>46</height></rect></property>
+    <property name="text"><string>🎬 Xin chào, ...</string></property>
+   </widget>
+   <widget class="QPushButton" name="btnNavPhim">
+    <property name="geometry"><rect><x>330</x><y>16</y><width>140</width><height>38</height></rect></property>
+    <property name="text"><string>🎬 Quản lý phim</string></property>
+    <property name="checkable"><bool>true</bool></property>
+    <property name="checked"><bool>true</bool></property>
+    <property name="autoExclusive"><bool>true</bool></property>
+   </widget>
+   <widget class="QPushButton" name="btnNavYeuThich">
+    <property name="geometry"><rect><x>475</x><y>16</y><width>140</width><height>38</height></rect></property>
+    <property name="text"><string>❤️ Yêu thích</string></property>
+    <property name="checkable"><bool>true</bool></property>
+    <property name="autoExclusive"><bool>true</bool></property>
+   </widget>
+   <widget class="QPushButton" name="btnNavThongKe">
+    <property name="geometry"><rect><x>620</x><y>16</y><width>140</width><height>38</height></rect></property>
+    <property name="text"><string>📊 Thống kê</string></property>
+    <property name="checkable"><bool>true</bool></property>
+    <property name="autoExclusive"><bool>true</bool></property>
+   </widget>
+   <widget class="QPushButton" name="btnNavTaiKhoan">
+    <property name="geometry"><rect><x>765</x><y>16</y><width>140</width><height>38</height></rect></property>
+    <property name="text"><string>👤 Tài khoản</string></property>
+    <property name="checkable"><bool>true</bool></property>
+    <property name="autoExclusive"><bool>true</bool></property>
+   </widget>
+   <widget class="QPushButton" name="btnLogout">
+    <property name="geometry"><rect><x>955</x><y>16</y><width>125</width><height>38</height></rect></property>
+    <property name="text"><string>🚪 Đăng xuất</string></property>
+   </widget>
+  </widget>
+
+  <!-- ================= CÁC TRANG (QStackedWidget) ================= -->
+  <widget class="QStackedWidget" name="stackTrang">
+   <property name="geometry"><rect><x>0</x><y>70</y><width>1100</width><height>650</height></rect></property>
+   <property name="currentIndex"><number>0</number></property>
+
+   <!-- ========== TRANG 0: QUẢN LÝ PHIM ========== -->
+   <widget class="QWidget" name="pageQuanLy">
+    <widget class="QFrame" name="card1">
+     <property name="geometry"><rect><x>20</x><y>15</y><width>250</width><height>85</height></rect></property>
+     <widget class="QLabel" name="lblCard1">
+      <property name="geometry"><rect><x>15</x><y>8</y><width>225</width><height>24</height></rect></property>
+      <property name="text"><string>🎞️ Tổng số phim</string></property>
+     </widget>
+     <widget class="QLabel" name="lblTongPhim">
+      <property name="geometry"><rect><x>15</x><y>34</y><width>225</width><height>42</height></rect></property>
+      <property name="styleSheet"><string>font: bold 20pt "Segoe UI";</string></property>
+      <property name="text"><string>0</string></property>
+     </widget>
+    </widget>
+    <widget class="QFrame" name="card2">
+     <property name="geometry"><rect><x>290</x><y>15</y><width>250</width><height>85</height></rect></property>
+     <widget class="QLabel" name="lblCard2">
+      <property name="geometry"><rect><x>15</x><y>8</y><width>225</width><height>24</height></rect></property>
+      <property name="text"><string>⭐ Điểm trung bình</string></property>
+     </widget>
+     <widget class="QLabel" name="lblDiemTB">
+      <property name="geometry"><rect><x>15</x><y>34</y><width>225</width><height>42</height></rect></property>
+      <property name="styleSheet"><string>font: bold 20pt "Segoe UI";</string></property>
+      <property name="text"><string>0</string></property>
+     </widget>
+    </widget>
+    <widget class="QFrame" name="card3">
+     <property name="geometry"><rect><x>560</x><y>15</y><width>250</width><height>85</height></rect></property>
+     <widget class="QLabel" name="lblCard3">
+      <property name="geometry"><rect><x>15</x><y>8</y><width>225</width><height>24</height></rect></property>
+      <property name="text"><string>🏆 Phim hay nhất</string></property>
+     </widget>
+     <widget class="QLabel" name="lblPhimHay">
+      <property name="geometry"><rect><x>15</x><y>34</y><width>225</width><height>42</height></rect></property>
+      <property name="styleSheet"><string>font: bold 14pt "Segoe UI";</string></property>
+      <property name="text"><string>---</string></property>
+     </widget>
+    </widget>
+    <widget class="QFrame" name="card4">
+     <property name="geometry"><rect><x>830</x><y>15</y><width>250</width><height>85</height></rect></property>
+     <widget class="QLabel" name="lblCard4">
+      <property name="geometry"><rect><x>15</x><y>8</y><width>225</width><height>24</height></rect></property>
+      <property name="text"><string>🎭 Thể loại nhiều nhất</string></property>
+     </widget>
+     <widget class="QLabel" name="lblTheLoaiNhieu">
+      <property name="geometry"><rect><x>15</x><y>34</y><width>225</width><height>42</height></rect></property>
+      <property name="styleSheet"><string>font: bold 14pt "Segoe UI";</string></property>
+      <property name="text"><string>---</string></property>
+     </widget>
+    </widget>
+
+    <widget class="QFrame" name="frmNhap">
+     <property name="geometry"><rect><x>20</x><y>115</y><width>1060</width><height>185</height></rect></property>
+     <widget class="QLabel" name="lblNhapTitle">
+      <property name="geometry"><rect><x>20</x><y>8</y><width>400</width><height>30</height></rect></property>
+      <property name="styleSheet"><string>font: bold 12pt "Segoe UI"; color: #ffd54f;</string></property>
+      <property name="text"><string>📝 Thông tin phim</string></property>
+     </widget>
+     <widget class="QLabel" name="lblMaPhim">
+      <property name="geometry"><rect><x>20</x><y>45</y><width>80</width><height>34</height></rect></property>
+      <property name="text"><string>Mã phim:</string></property>
+     </widget>
+     <widget class="QLineEdit" name="txtMaPhim">
+      <property name="geometry"><rect><x>100</x><y>45</y><width>210</width><height>34</height></rect></property>
+      <property name="placeholderText"><string>VD: P01</string></property>
+     </widget>
+     <widget class="QLabel" name="lblTenPhim">
+      <property name="geometry"><rect><x>340</x><y>45</y><width>85</width><height>34</height></rect></property>
+      <property name="text"><string>Tên phim:</string></property>
+     </widget>
+     <widget class="QLineEdit" name="txtTenPhim">
+      <property name="geometry"><rect><x>430</x><y>45</y><width>250</width><height>34</height></rect></property>
+     </widget>
+     <widget class="QLabel" name="lblTheLoai">
+      <property name="geometry"><rect><x>710</x><y>45</y><width>85</width><height>34</height></rect></property>
+      <property name="text"><string>Thể loại:</string></property>
+     </widget>
+     <widget class="QComboBox" name="cboTheLoai">
+      <property name="geometry"><rect><x>800</x><y>45</y><width>240</width><height>34</height></rect></property>
+      <item><property name="text"><string>Hành động</string></property></item>
+      <item><property name="text"><string>Hài</string></property></item>
+      <item><property name="text"><string>Tình cảm</string></property></item>
+      <item><property name="text"><string>Kinh dị</string></property></item>
+      <item><property name="text"><string>Hoạt hình</string></property></item>
+      <item><property name="text"><string>Khoa học viễn tưởng</string></property></item>
+     </widget>
+     <widget class="QLabel" name="lblNam">
+      <property name="geometry"><rect><x>20</x><y>90</y><width>80</width><height>34</height></rect></property>
+      <property name="text"><string>Năm:</string></property>
+     </widget>
+     <widget class="QSpinBox" name="spnNam">
+      <property name="geometry"><rect><x>100</x><y>90</y><width>210</width><height>34</height></rect></property>
+      <property name="minimum"><number>1900</number></property>
+      <property name="maximum"><number>2100</number></property>
+      <property name="value"><number>2024</number></property>
+     </widget>
+     <widget class="QLabel" name="lblDaoDien">
+      <property name="geometry"><rect><x>340</x><y>90</y><width>85</width><height>34</height></rect></property>
+      <property name="text"><string>Đạo diễn:</string></property>
+     </widget>
+     <widget class="QLineEdit" name="txtDaoDien">
+      <property name="geometry"><rect><x>430</x><y>90</y><width>250</width><height>34</height></rect></property>
+     </widget>
+     <widget class="QLabel" name="lblDanhGia">
+      <property name="geometry"><rect><x>710</x><y>90</y><width>85</width><height>34</height></rect></property>
+      <property name="text"><string>Đánh giá:</string></property>
+     </widget>
+     <widget class="QSpinBox" name="spnDanhGia">
+      <property name="geometry"><rect><x>800</x><y>90</y><width>240</width><height>34</height></rect></property>
+      <property name="suffix"><string> ⭐</string></property>
+      <property name="minimum"><number>1</number></property>
+      <property name="maximum"><number>10</number></property>
+      <property name="value"><number>5</number></property>
+     </widget>
+     <widget class="QPushButton" name="btnThem">
+      <property name="geometry"><rect><x>20</x><y>135</y><width>120</width><height>36</height></rect></property>
+      <property name="text"><string>➕ Thêm</string></property>
+     </widget>
+     <widget class="QPushButton" name="btnSua">
+      <property name="geometry"><rect><x>150</x><y>135</y><width>120</width><height>36</height></rect></property>
+      <property name="text"><string>✏️ Sửa</string></property>
+     </widget>
+     <widget class="QPushButton" name="btnXoa">
+      <property name="geometry"><rect><x>280</x><y>135</y><width>120</width><height>36</height></rect></property>
+      <property name="text"><string>🗑️ Xóa</string></property>
+     </widget>
+     <widget class="QPushButton" name="btnLamMoi">
+      <property name="geometry"><rect><x>410</x><y>135</y><width>130</width><height>36</height></rect></property>
+      <property name="text"><string>🔄 Làm mới</string></property>
+     </widget>
+     <widget class="QPushButton" name="btnYeuThich">
+      <property name="geometry"><rect><x>550</x><y>135</y><width>150</width><height>36</height></rect></property>
+      <property name="text"><string>❤️ Yêu thích</string></property>
+     </widget>
+    </widget>
+
+    <widget class="QLineEdit" name="txtTimKiem">
+     <property name="geometry"><rect><x>20</x><y>315</y><width>400</width><height>38</height></rect></property>
+     <property name="placeholderText"><string>🔍 Nhập tên phim cần tìm...</string></property>
+    </widget>
+    <widget class="QPushButton" name="btnTimKiem">
+     <property name="geometry"><rect><x>430</x><y>315</y><width>120</width><height>38</height></rect></property>
+     <property name="text"><string>🔍 Tìm</string></property>
+    </widget>
+    <widget class="QLabel" name="lblLoc">
+     <property name="geometry"><rect><x>680</x><y>315</y><width>165</width><height>38</height></rect></property>
+     <property name="styleSheet"><string>font-weight: bold; color: #ffd54f;</string></property>
+     <property name="text"><string>🎭 Lọc theo thể loại:</string></property>
+    </widget>
+    <widget class="QComboBox" name="cboLoc">
+     <property name="geometry"><rect><x>850</x><y>315</y><width>230</width><height>38</height></rect></property>
+     <item><property name="text"><string>Tất cả</string></property></item>
+     <item><property name="text"><string>Hành động</string></property></item>
+     <item><property name="text"><string>Hài</string></property></item>
+     <item><property name="text"><string>Tình cảm</string></property></item>
+     <item><property name="text"><string>Kinh dị</string></property></item>
+     <item><property name="text"><string>Hoạt hình</string></property></item>
+     <item><property name="text"><string>Khoa học viễn tưởng</string></property></item>
+    </widget>
+
+    <widget class="QTableWidget" name="tblPhim">
+     <property name="geometry"><rect><x>20</x><y>365</y><width>1060</width><height>265</height></rect></property>
+     <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+     <property name="alternatingRowColors"><bool>true</bool></property>
+     <property name="selectionMode"><enum>QAbstractItemView::SingleSelection</enum></property>
+     <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+     <column><property name="text"><string>Mã phim</string></property></column>
+     <column><property name="text"><string>Tên phim</string></property></column>
+     <column><property name="text"><string>Thể loại</string></property></column>
+     <column><property name="text"><string>Năm</string></property></column>
+     <column><property name="text"><string>Đạo diễn</string></property></column>
+     <column><property name="text"><string>Đánh giá</string></property></column>
+    </widget>
+   </widget>
+
+   <!-- ========== TRANG 1: PHIM YÊU THÍCH ========== -->
+   <widget class="QWidget" name="pageYeuThich">
+    <widget class="QLabel" name="lblYTTitle">
+     <property name="geometry"><rect><x>20</x><y>15</y><width>700</width><height>45</height></rect></property>
+     <property name="styleSheet"><string>font: bold 18pt "Segoe UI"; color: #ff5252;</string></property>
+     <property name="text"><string>❤️ Phim yêu thích của bạn</string></property>
+    </widget>
+    <widget class="QLabel" name="lblYTSub">
+     <property name="geometry"><rect><x>20</x><y>60</y><width>900</width><height>24</height></rect></property>
+     <property name="styleSheet"><string>color: #bcaaa4;</string></property>
+     <property name="text"><string>Mẹo: ở trang Quản lý phim, bấm chọn 1 phim rồi bấm nút "❤️ Yêu thích" để thêm phim vào đây.</string></property>
+    </widget>
+    <widget class="QTableWidget" name="tblYeuThich">
+     <property name="geometry"><rect><x>20</x><y>95</y><width>1060</width><height>470</height></rect></property>
+     <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+     <property name="alternatingRowColors"><bool>true</bool></property>
+     <property name="selectionMode"><enum>QAbstractItemView::SingleSelection</enum></property>
+     <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property>
+     <column><property name="text"><string>Mã phim</string></property></column>
+     <column><property name="text"><string>Tên phim</string></property></column>
+     <column><property name="text"><string>Thể loại</string></property></column>
+     <column><property name="text"><string>Năm</string></property></column>
+     <column><property name="text"><string>Đánh giá</string></property></column>
+    </widget>
+    <widget class="QPushButton" name="btnBoThich">
+     <property name="geometry"><rect><x>20</x><y>580</y><width>180</width><height>40</height></rect></property>
+     <property name="text"><string>💔 Bỏ yêu thích</string></property>
+    </widget>
+    <widget class="QLabel" name="lblSoYT">
+     <property name="geometry"><rect><x>220</x><y>580</y><width>400</width><height>40</height></rect></property>
+     <property name="styleSheet"><string>font: bold 11pt "Segoe UI"; color: #ff5252;</string></property>
+     <property name="text"><string>Tổng: 0 phim</string></property>
+    </widget>
+   </widget>
+
+   <!-- ========== TRANG 2: THỐNG KÊ ========== -->
+   <widget class="QWidget" name="pageThongKe">
+    <widget class="QFrame" name="frmTheLoai">
+     <property name="geometry"><rect><x>20</x><y>15</y><width>520</width><height>615</height></rect></property>
+     <widget class="QLabel" name="lblTKTitle1">
+      <property name="geometry"><rect><x>20</x><y>12</y><width>480</width><height>34</height></rect></property>
+      <property name="styleSheet"><string>font: bold 14pt "Segoe UI"; color: #ffd54f;</string></property>
+      <property name="text"><string>📊 Số phim theo thể loại</string></property>
+     </widget>
+     <widget class="QLabel" name="lblTL0">
+      <property name="geometry"><rect><x>20</x><y>60</y><width>480</width><height>24</height></rect></property>
+      <property name="text"><string>💥 Hành động</string></property>
+     </widget>
+     <widget class="QProgressBar" name="barTL0">
+      <property name="geometry"><rect><x>20</x><y>88</y><width>480</width><height>32</height></rect></property>
+      <property name="value"><number>0</number></property>
+     </widget>
+     <widget class="QLabel" name="lblTL1">
+      <property name="geometry"><rect><x>20</x><y>145</y><width>480</width><height>24</height></rect></property>
+      <property name="text"><string>😂 Hài</string></property>
+     </widget>
+     <widget class="QProgressBar" name="barTL1">
+      <property name="geometry"><rect><x>20</x><y>173</y><width>480</width><height>32</height></rect></property>
+      <property name="value"><number>0</number></property>
+     </widget>
+     <widget class="QLabel" name="lblTL2">
+      <property name="geometry"><rect><x>20</x><y>230</y><width>480</width><height>24</height></rect></property>
+      <property name="text"><string>💕 Tình cảm</string></property>
+     </widget>
+     <widget class="QProgressBar" name="barTL2">
+      <property name="geometry"><rect><x>20</x><y>258</y><width>480</width><height>32</height></rect></property>
+      <property name="value"><number>0</number></property>
+     </widget>
+     <widget class="QLabel" name="lblTL3">
+      <property name="geometry"><rect><x>20</x><y>315</y><width>480</width><height>24</height></rect></property>
+      <property name="text"><string>👻 Kinh dị</string></property>
+     </widget>
+     <widget class="QProgressBar" name="barTL3">
+      <property name="geometry"><rect><x>20</x><y>343</y><width>480</width><height>32</height></rect></property>
+      <property name="value"><number>0</number></property>
+     </widget>
+     <widget class="QLabel" name="lblTL4">
+      <property name="geometry"><rect><x>20</x><y>400</y><width>480</width><height>24</height></rect></property>
+      <property name="text"><string>🧸 Hoạt hình</string></property>
+     </widget>
+     <widget class="QProgressBar" name="barTL4">
+      <property name="geometry"><rect><x>20</x><y>428</y><width>480</width><height>32</height></rect></property>
+      <property name="value"><number>0</number></property>
+     </widget>
+     <widget class="QLabel" name="lblTL5">
+      <property name="geometry"><rect><x>20</x><y>485</y><width>480</width><height>24</height></rect></property>
+      <property name="text"><string>🚀 Khoa học viễn tưởng</string></property>
+     </widget>
+     <widget class="QProgressBar" name="barTL5">
+      <property name="geometry"><rect><x>20</x><y>513</y><width>480</width><height>32</height></rect></property>
+      <property name="value"><number>0</number></property>
+     </widget>
+    </widget>
+
+    <widget class="QFrame" name="frmTop">
+     <property name="geometry"><rect><x>560</x><y>15</y><width>520</width><height>615</height></rect></property>
+     <widget class="QLabel" name="lblTKTitle2">
+      <property name="geometry"><rect><x>20</x><y>12</y><width>480</width><height>34</height></rect></property>
+      <property name="styleSheet"><string>font: bold 14pt "Segoe UI"; color: #ffd54f;</string></property>
+      <property name="text"><string>🏆 Top 5 phim điểm cao nhất</string></property>
+     </widget>
+     <widget class="QTableWidget" name="tblTop">
+      <property name="geometry"><rect><x>20</x><y>55</y><width>480</width><height>250</height></rect></property>
+      <property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property>
+      <property name="selectionMode"><enum>QAbstractItemView::NoSelection</enum></property>
+      <column><property name="text"><string>Hạng</string></property></column>
+      <column><property name="text"><string>Tên phim</string></property></column>
+      <column><property name="text"><string>Đánh giá</string></property></column>
+     </widget>
+     <widget class="QLabel" name="lblTKTitle3">
+      <property name="geometry"><rect><x>20</x><y>325</y><width>480</width><height>34</height></rect></property>
+      <property name="styleSheet"><string>font: bold 14pt "Segoe UI"; color: #ffd54f;</string></property>
+      <property name="text"><string>📌 Thông tin thêm</string></property>
+     </widget>
+     <widget class="QLabel" name="lblTKTong">
+      <property name="geometry"><rect><x>20</x><y>370</y><width>480</width><height>30</height></rect></property>
+      <property name="styleSheet"><string>font-size: 11pt;</string></property>
+      <property name="text"><string>🎞️ Tổng số phim: 0</string></property>
+     </widget>
+     <widget class="QLabel" name="lblMoiNhat">
+      <property name="geometry"><rect><x>20</x><y>410</y><width>480</width><height>30</height></rect></property>
+      <property name="styleSheet"><string>font-size: 11pt;</string></property>
+      <property name="text"><string>🆕 Phim mới nhất: ---</string></property>
+     </widget>
+     <widget class="QLabel" name="lblCuNhat">
+      <property name="geometry"><rect><x>20</x><y>450</y><width>480</width><height>30</height></rect></property>
+      <property name="styleSheet"><string>font-size: 11pt;</string></property>
+      <property name="text"><string>🕰️ Phim cũ nhất: ---</string></property>
+     </widget>
+     <widget class="QLabel" name="lblDiemThap">
+      <property name="geometry"><rect><x>20</x><y>490</y><width>480</width><height>30</height></rect></property>
+      <property name="styleSheet"><string>font-size: 11pt;</string></property>
+      <property name="text"><string>😴 Phim điểm thấp nhất: ---</string></property>
+     </widget>
+    </widget>
+   </widget>
+
+   <!-- ========== TRANG 3: TÀI KHOẢN ========== -->
+   <widget class="QWidget" name="pageTaiKhoan">
+    <widget class="QFrame" name="frmTaiKhoan">
+     <property name="geometry"><rect><x>300</x><y>40</y><width>500</width><height>530</height></rect></property>
+     <widget class="QLabel" name="lblAvatar">
+      <property name="geometry"><rect><x>0</x><y>15</y><width>500</width><height>80</height></rect></property>
+      <property name="styleSheet"><string>font: 46pt "Segoe UI Emoji";</string></property>
+      <property name="text"><string>😎</string></property>
+      <property name="alignment"><set>Qt::AlignCenter</set></property>
+     </widget>
+     <widget class="QLabel" name="lblTenTK">
+      <property name="geometry"><rect><x>0</x><y>100</y><width>500</width><height>36</height></rect></property>
+      <property name="styleSheet"><string>font: bold 18pt "Segoe UI"; color: #ffd54f;</string></property>
+      <property name="text"><string>tên người dùng</string></property>
+      <property name="alignment"><set>Qt::AlignCenter</set></property>
+     </widget>
+     <widget class="QLabel" name="lblThongTinTK">
+      <property name="geometry"><rect><x>0</x><y>138</y><width>500</width><height>24</height></rect></property>
+      <property name="styleSheet"><string>color: #bcaaa4;</string></property>
+      <property name="text"><string>❤️ 0 phim yêu thích</string></property>
+      <property name="alignment"><set>Qt::AlignCenter</set></property>
+     </widget>
+     <widget class="QLabel" name="lblDoiMkTitle">
+      <property name="geometry"><rect><x>40</x><y>185</y><width>420</width><height>28</height></rect></property>
+      <property name="styleSheet"><string>font: bold 12pt "Segoe UI"; color: #ffd54f;</string></property>
+      <property name="text"><string>🔑 Đổi mật khẩu</string></property>
+     </widget>
+     <widget class="QLabel" name="lblMkCu">
+      <property name="geometry"><rect><x>40</x><y>222</y><width>420</width><height>22</height></rect></property>
+      <property name="text"><string>Mật khẩu cũ</string></property>
+     </widget>
+     <widget class="QLineEdit" name="txtMkCu">
+      <property name="geometry"><rect><x>40</x><y>247</y><width>420</width><height>36</height></rect></property>
+      <property name="echoMode"><enum>QLineEdit::Password</enum></property>
+     </widget>
+     <widget class="QLabel" name="lblMkMoi">
+      <property name="geometry"><rect><x>40</x><y>292</y><width>420</width><height>22</height></rect></property>
+      <property name="text"><string>Mật khẩu mới</string></property>
+     </widget>
+     <widget class="QLineEdit" name="txtMkMoi">
+      <property name="geometry"><rect><x>40</x><y>317</y><width>420</width><height>36</height></rect></property>
+      <property name="echoMode"><enum>QLineEdit::Password</enum></property>
+     </widget>
+     <widget class="QLabel" name="lblMkMoi2">
+      <property name="geometry"><rect><x>40</x><y>362</y><width>420</width><height>22</height></rect></property>
+      <property name="text"><string>Nhập lại mật khẩu mới</string></property>
+     </widget>
+     <widget class="QLineEdit" name="txtMkMoi2">
+      <property name="geometry"><rect><x>40</x><y>387</y><width>420</width><height>36</height></rect></property>
+      <property name="echoMode"><enum>QLineEdit::Password</enum></property>
+     </widget>
+     <widget class="QPushButton" name="btnDoiMk">
+      <property name="geometry"><rect><x>40</x><y>450</y><width>420</width><height>44</height></rect></property>
+      <property name="text"><string>💾 Lưu mật khẩu mới</string></property>
+     </widget>
+    </widget>
+   </widget>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

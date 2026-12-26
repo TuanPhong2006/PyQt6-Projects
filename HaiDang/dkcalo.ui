@@ -1,0 +1,374 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1060</width>
+    <height>680</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1060</width>
+    <height>680</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>1060</width>
+    <height>680</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>HaiDang - Đăng kí tài khoản</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow, QWidget#centralwidget {
+    background-color: #EEF6EE;
+}
+QLineEdit {
+    background-color: #FAFDFA;
+    color: #0F172A;
+    border: 1.5px solid #D3E9D8;
+    border-radius: 10px;
+    padding: 0 14px;
+    font: 11pt "Segoe UI";
+}
+QLineEdit:focus {
+    border: 1.5px solid #16A34A;
+    background-color: #FFFFFF;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QFrame" name="panel_left">
+    <property name="geometry">
+     <rect>
+      <x>40</x>
+      <y>40</y>
+      <width>450</width>
+      <height>580</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QFrame#panel_left {
+    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:1, stop:0 #166534, stop:1 #22A04B);
+    border-radius: 20px;
+}</string>
+    </property>
+    <widget class="QLabel" name="label_brand">
+     <property name="geometry">
+      <rect>
+       <x>32</x>
+       <y>28</y>
+       <width>386</width>
+       <height>48</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: transparent;
+color: #FFFFFF;
+font: 87 26pt "Segoe UI";
+font-weight: bold;</string>
+     </property>
+     <property name="text">
+      <string>HAIDANG</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_tagline">
+     <property name="geometry">
+      <rect>
+       <x>32</x>
+       <y>78</y>
+       <width>386</width>
+       <height>46</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: transparent;
+color: #E3F6E7;
+font: 11pt "Segoe UI";</string>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+     <property name="text">
+      <string>Tạo tài khoản để lưu hồ sơ sức khoẻ và thực đơn riêng.</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="lbl_hero_img">
+     <property name="geometry">
+      <rect>
+       <x>45</x>
+       <y>144</y>
+       <width>360</width>
+       <height>300</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: #F6FBF7;
+border-radius: 18px;
+border: 2px solid rgba(255, 255, 255, 0.45);</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+     <property name="text">
+      <string />
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_features">
+     <property name="geometry">
+      <rect>
+       <x>32</x>
+       <y>466</y>
+       <width>386</width>
+       <height>86</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: rgba(255, 255, 255, 0.16);
+border-radius: 12px;
+padding: 10px 14px;
+color: #FFFFFF;
+font: 10pt "Segoe UI";</string>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+     <property name="text">
+      <string>• Gợi ý thực đơn theo mục tiêu Tăng / Giảm / Giữ cân
+• Theo dõi calo đã nạp, xuất thực đơn ra file CSV</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QFrame" name="panel_right">
+    <property name="geometry">
+     <rect>
+      <x>520</x>
+      <y>40</y>
+      <width>500</width>
+      <height>580</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QFrame#panel_right {
+    background-color: #FFFFFF;
+    border: 1px solid #DCEFE0;
+    border-radius: 20px;
+}</string>
+    </property>
+    <widget class="QLabel" name="label">
+     <property name="geometry">
+      <rect>
+       <x>44</x>
+       <y>28</y>
+       <width>412</width>
+       <height>44</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: transparent;
+color: #16A34A;
+font: 87 19pt "Segoe UI";
+font-weight: bold;</string>
+     </property>
+     <property name="text">
+      <string>ĐĂNG KÍ TÀI KHOẢN</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_4">
+     <property name="geometry">
+      <rect>
+       <x>44</x>
+       <y>86</y>
+       <width>260</width>
+       <height>24</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: transparent;
+font: 600 10.5pt "Segoe UI";
+color: #1B5E35;</string>
+     </property>
+     <property name="text">
+      <string>Gmail</string>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="lineEdit_3">
+     <property name="geometry">
+      <rect>
+       <x>44</x>
+       <y>114</y>
+       <width>412</width>
+       <height>42</height>
+      </rect>
+     </property>
+     <property name="placeholderText">
+      <string>vi.du@gmail.com</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_2">
+     <property name="geometry">
+      <rect>
+       <x>44</x>
+       <y>170</y>
+       <width>260</width>
+       <height>24</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: transparent;
+font: 600 10.5pt "Segoe UI";
+color: #1B5E35;</string>
+     </property>
+     <property name="text">
+      <string>Tên người dùng</string>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="lineEdit">
+     <property name="geometry">
+      <rect>
+       <x>44</x>
+       <y>198</y>
+       <width>412</width>
+       <height>42</height>
+      </rect>
+     </property>
+     <property name="placeholderText">
+      <string>Tối thiểu 3 ký tự, không dấu cách</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_3">
+     <property name="geometry">
+      <rect>
+       <x>44</x>
+       <y>254</y>
+       <width>260</width>
+       <height>24</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: transparent;
+font: 600 10.5pt "Segoe UI";
+color: #1B5E35;</string>
+     </property>
+     <property name="text">
+      <string>Mật khẩu</string>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="lineEdit_2">
+     <property name="geometry">
+      <rect>
+       <x>44</x>
+       <y>282</y>
+       <width>412</width>
+       <height>42</height>
+      </rect>
+     </property>
+     <property name="echoMode">
+      <enum>QLineEdit::Password</enum>
+     </property>
+     <property name="placeholderText">
+      <string>Tối thiểu 6 ký tự</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_confirm">
+     <property name="geometry">
+      <rect>
+       <x>44</x>
+       <y>338</y>
+       <width>260</width>
+       <height>24</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: transparent;
+font: 600 10.5pt "Segoe UI";
+color: #1B5E35;</string>
+     </property>
+     <property name="text">
+      <string>Xác nhận mật khẩu</string>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="lineEdit_confirm">
+     <property name="geometry">
+      <rect>
+       <x>44</x>
+       <y>366</y>
+       <width>412</width>
+       <height>42</height>
+      </rect>
+     </property>
+     <property name="echoMode">
+      <enum>QLineEdit::Password</enum>
+     </property>
+     <property name="placeholderText">
+      <string>Nhập lại mật khẩu</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton">
+     <property name="geometry">
+      <rect>
+       <x>44</x>
+       <y>436</y>
+       <width>412</width>
+       <height>48</height>
+      </rect>
+     </property>
+     <property name="cursor">
+      <cursorShape>PointingHandCursor</cursorShape>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:0, stop:0 #16A34A, stop:1 #34C46A);
+    color: #FFFFFF;
+    font: 75 13pt "Segoe UI";
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+}
+QPushButton:hover {
+    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:0, stop:0 #0F766E, stop:1 #16A34A);
+}</string>
+     </property>
+     <property name="text">
+      <string>Đăng Kí</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="btn_back_login">
+     <property name="geometry">
+      <rect>
+       <x>44</x>
+       <y>500</y>
+       <width>412</width>
+       <height>38</height>
+      </rect>
+     </property>
+     <property name="cursor">
+      <cursorShape>PointingHandCursor</cursorShape>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    background-color: #F1FAF3;
+    border: 1px solid #C3E8CC;
+    border-radius: 10px;
+    color: #1B5E35;
+    font: 600 10.5pt "Segoe UI";
+}
+QPushButton:hover {
+    background-color: #E3F6E7;
+}</string>
+     </property>
+     <property name="text">
+      <string>Đã có tài khoản? Quay lại đăng nhập</string>
+     </property>
+    </widget>
+   </widget>
+  </widget>
+  </widget>
+ <resources />
+ <connections />
+</ui>

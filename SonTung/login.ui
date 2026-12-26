@@ -1,0 +1,814 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>LoginWindow</class>
+ <widget class="QWidget" name="LoginWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>960</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>960</width>
+    <height>600</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>960</width>
+    <height>600</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>SnackVibe — Đăng nhập &amp; Đăng ký</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#LoginWindow {
+    background-color: #FFFFFF;
+    font-family: "Nunito", "Segoe UI", sans-serif;
+    color: #1E1E24;
+}
+
+/* Left Gradient Brand Panel (45%) */
+QFrame#left_brand_panel {
+    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #FF6B35, stop:1 #FFB800);
+    border: none;
+}
+
+QLabel#lbl_brand_logo {
+    color: #FFFFFF;
+    font-size: 28px;
+    font-weight: 800;
+    background: transparent;
+}
+
+QLabel#lbl_brand_tagline {
+    color: #FFFDF9;
+    font-size: 18px;
+    font-weight: 700;
+    background: transparent;
+}
+
+QLabel#lbl_brand_illustration {
+    background-color: rgba(255, 255, 255, 0.22);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 90px;
+    font-size: 62px;
+}
+
+QLabel#lbl_brand_highlights {
+    background-color: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Right White Auth Panel (55%) */
+QFrame#right_auth_panel {
+    background-color: #FFFFFF;
+    border: none;
+}
+
+QFrame#auth_tabs_frame {
+    background-color: #F6F3EE;
+    border: 1px solid #ECE8E0;
+    border-radius: 14px;
+}
+
+QPushButton[authTab="true"] {
+    background-color: transparent;
+    color: #7A7A85;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+QPushButton[authTab="true"]:hover {
+    color: #FF6B35;
+}
+
+QPushButton[authTab="true"]:checked {
+    background-color: #FFFFFF;
+    color: #FF6B35;
+    border: 1px solid #ECE8E0;
+}
+
+QStackedWidget#auth_stack,
+QWidget#page_login,
+QWidget#page_register {
+    background-color: #FFFFFF;
+}
+
+QLabel[formHeading="true"] {
+    color: #1E1E24;
+    font-size: 21px;
+    font-weight: 800;
+    background: transparent;
+}
+
+QLabel[formSub="true"] {
+    color: #7A7A85;
+    font-size: 12px;
+    background: transparent;
+}
+
+QLabel[fieldLabel="true"] {
+    color: #1E1E24;
+    font-size: 12px;
+    font-weight: 700;
+    background: transparent;
+}
+
+/* Rounded Modern QLineEdit */
+QLineEdit[authInput="true"] {
+    background-color: #FFFDF9;
+    color: #1E1E24;
+    border: 1px solid #E0DCD3;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 13px;
+    selection-background-color: #FFB800;
+    selection-color: #1E1E24;
+}
+
+QLineEdit[authInput="true"]:hover {
+    border: 1px solid #FFB800;
+}
+
+QLineEdit[authInput="true"]:focus {
+    border: 1px solid #FF6B35;
+    background-color: #FFFFFF;
+}
+
+/* Checkbox and Forgot Link */
+QCheckBox#cb_remember {
+    color: #4A4A55;
+    font-size: 12px;
+    font-weight: 600;
+    spacing: 8px;
+    background: transparent;
+}
+
+QCheckBox#cb_remember::indicator {
+    width: 16px;
+    height: 16px;
+    border-radius: 5px;
+    border: 2px solid #D6CCC0;
+    background-color: #FFFFFF;
+}
+
+QCheckBox#cb_remember::indicator:hover {
+    border: 2px solid #FF6B35;
+}
+
+QCheckBox#cb_remember::indicator:checked {
+    width: 12px;
+    height: 12px;
+    border-radius: 5px;
+    border: 4px solid #FF6B35;
+    background-color: #FFB800;
+}
+
+QPushButton#btn_forgot_password {
+    background: transparent;
+    border: none;
+    color: #FF6B35;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 4px;
+}
+
+QPushButton#btn_forgot_password:hover {
+    color: #D94E1F;
+    text-decoration: underline;
+}
+
+/* Primary CTA Buttons */
+QPushButton[primaryAuthBtn="true"] {
+    background-color: #FF6B35;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+QPushButton[primaryAuthBtn="true"]:hover {
+    background-color: #FFB800;
+    color: #1E1E24;
+}
+
+QPushButton[primaryAuthBtn="true"]:pressed {
+    background-color: #D94E1F;
+    color: #FFFFFF;
+}</string>
+  </property>
+  <layout class="QHBoxLayout" name="root_split_layout" stretch="45,55">
+   <property name="spacing">
+    <number>0</number>
+   </property>
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>0</number>
+   </property>
+
+   <!-- LEFT COLUMN (45%): BRAND & ILLUSTRATION -->
+   <item>
+    <widget class="QFrame" name="left_brand_panel">
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <layout class="QVBoxLayout" name="left_brand_layout">
+      <property name="spacing">
+       <number>16</number>
+      </property>
+      <property name="leftMargin">
+       <number>34</number>
+      </property>
+      <property name="topMargin">
+       <number>34</number>
+      </property>
+      <property name="rightMargin">
+       <number>34</number>
+      </property>
+      <property name="bottomMargin">
+       <number>34</number>
+      </property>
+
+      <item>
+       <widget class="QLabel" name="lbl_brand_logo">
+        <property name="text">
+         <string>SnackVibe 🍔</string>
+        </property>
+       </widget>
+      </item>
+
+      <item>
+       <widget class="QLabel" name="lbl_brand_tagline">
+        <property name="text">
+         <string>Thỏa mãn cơn thèm ăn vặt chỉ sau 15 phút</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+
+      <item>
+       <spacer name="left_top_spacer">
+        <property name="orientation">
+         <enum>Qt::Vertical</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+
+      <item>
+       <layout class="QHBoxLayout" name="illustration_center_row">
+        <item>
+         <spacer name="illus_left_spacer">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QLabel" name="lbl_brand_illustration">
+          <property name="minimumSize">
+           <size>
+            <width>180</width>
+            <height>180</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>180</width>
+            <height>180</height>
+           </size>
+          </property>
+          <property name="text">
+           <string>🍔🍟🧋</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="illus_right_spacer">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </item>
+
+      <item>
+       <spacer name="left_bottom_spacer">
+        <property name="orientation">
+         <enum>Qt::Vertical</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+
+      <item>
+       <widget class="QLabel" name="lbl_brand_highlights">
+        <property name="text">
+         <string>⚡ Giao siêu tốc 15 phút  •  🔥 Ưu đãi 50% mỗi ngày</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- RIGHT COLUMN (55%): LOGIN & REGISTER STACK -->
+   <item>
+    <widget class="QFrame" name="right_auth_panel">
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <layout class="QVBoxLayout" name="right_auth_layout">
+      <property name="spacing">
+       <number>18</number>
+      </property>
+      <property name="leftMargin">
+       <number>48</number>
+      </property>
+      <property name="topMargin">
+       <number>32</number>
+      </property>
+      <property name="rightMargin">
+       <number>48</number>
+      </property>
+      <property name="bottomMargin">
+       <number>28</number>
+      </property>
+
+      <!-- Top Auth Switch Tabs -->
+      <item>
+       <widget class="QFrame" name="auth_tabs_frame">
+        <property name="frameShape">
+         <enum>QFrame::NoFrame</enum>
+        </property>
+        <layout class="QHBoxLayout" name="auth_tabs_layout">
+         <property name="spacing">
+          <number>6</number>
+         </property>
+         <property name="leftMargin">
+          <number>5</number>
+         </property>
+         <property name="topMargin">
+          <number>5</number>
+         </property>
+         <property name="rightMargin">
+          <number>5</number>
+         </property>
+         <property name="bottomMargin">
+          <number>5</number>
+         </property>
+         <item>
+          <widget class="QPushButton" name="btn_tab_login">
+           <property name="text">
+            <string>Đăng Nhập</string>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+           <property name="checked">
+            <bool>true</bool>
+           </property>
+           <property name="autoExclusive">
+            <bool>true</bool>
+           </property>
+           <property name="authTab" stdset="0">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btn_tab_register">
+           <property name="text">
+            <string>Đăng Ký</string>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+           <property name="autoExclusive">
+            <bool>true</bool>
+           </property>
+           <property name="authTab" stdset="0">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+
+      <!-- Stacked Auth Forms -->
+      <item>
+       <widget class="QStackedWidget" name="auth_stack">
+        <property name="currentIndex">
+         <number>0</number>
+        </property>
+
+        <!-- PAGE 0: LOGIN -->
+        <widget class="QWidget" name="page_login">
+         <layout class="QVBoxLayout" name="login_form_layout">
+          <property name="spacing">
+           <number>12</number>
+          </property>
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>6</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+
+          <item>
+           <layout class="QVBoxLayout" name="login_title_group">
+            <property name="spacing">
+             <number>4</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lbl_login_heading">
+              <property name="text">
+               <string>Chào mừng trở lại!</string>
+              </property>
+              <property name="formHeading" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_login_sub">
+              <property name="text">
+               <string>Đăng nhập để đặt ngay món ăn vặt yêu thích của bạn.</string>
+              </property>
+              <property name="formSub" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+
+          <item>
+           <layout class="QVBoxLayout" name="username_field_layout">
+            <property name="spacing">
+             <number>6</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lbl_username">
+              <property name="text">
+               <string>Email / Số điện thoại</string>
+              </property>
+              <property name="fieldLabel" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="input_username">
+              <property name="placeholderText">
+               <string>Nhập email hoặc số điện thoại...</string>
+              </property>
+              <property name="authInput" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+
+          <item>
+           <layout class="QVBoxLayout" name="password_field_layout">
+            <property name="spacing">
+             <number>6</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lbl_password">
+              <property name="text">
+               <string>Mật khẩu</string>
+              </property>
+              <property name="fieldLabel" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLineEdit" name="input_password">
+              <property name="echoMode">
+               <enum>QLineEdit::Password</enum>
+              </property>
+              <property name="placeholderText">
+               <string>Nhập mật khẩu...</string>
+              </property>
+              <property name="authInput" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+
+          <item>
+           <layout class="QHBoxLayout" name="login_options_row">
+            <item>
+             <widget class="QCheckBox" name="cb_remember">
+              <property name="text">
+               <string>Ghi nhớ đăng nhập</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="login_options_spacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btn_forgot_password">
+              <property name="text">
+               <string>Quên mật khẩu?</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+
+          <item>
+           <spacer name="login_pre_btn_spacer">
+            <property name="orientation">
+             <enum>Qt::Vertical</enum>
+            </property>
+            <property name="sizeType">
+             <enum>QSizePolicy::Fixed</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>20</width>
+              <height>6</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+
+          <item>
+           <widget class="QPushButton" name="btn_login">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>44</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>16777215</width>
+              <height>44</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Đăng Nhập Ngay</string>
+            </property>
+            <property name="primaryAuthBtn" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+
+          <item>
+           <spacer name="login_bottom_spacer">
+            <property name="orientation">
+             <enum>Qt::Vertical</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>20</width>
+              <height>40</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </widget>
+
+        <!-- PAGE 1: REGISTER -->
+        <widget class="QWidget" name="page_register">
+         <layout class="QVBoxLayout" name="register_form_layout">
+          <property name="spacing">
+           <number>10</number>
+          </property>
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>4</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+
+          <item>
+           <layout class="QVBoxLayout" name="reg_title_group">
+            <property name="spacing">
+             <number>3</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lbl_reg_heading">
+              <property name="text">
+               <string>Tạo tài khoản mới</string>
+              </property>
+              <property name="formHeading" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_reg_sub">
+              <property name="text">
+               <string>Đăng ký nhanh để nhận voucher giảm 50% cho đơn đầu.</string>
+              </property>
+              <property name="formSub" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+
+          <item>
+           <widget class="QLineEdit" name="input_reg_fullname">
+            <property name="placeholderText">
+             <string>Họ tên</string>
+            </property>
+            <property name="authInput" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+
+          <item>
+           <widget class="QLineEdit" name="input_reg_phone">
+            <property name="placeholderText">
+             <string>Số điện thoại</string>
+            </property>
+            <property name="authInput" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+
+          <item>
+           <widget class="QLineEdit" name="input_reg_password">
+            <property name="echoMode">
+             <enum>QLineEdit::Password</enum>
+            </property>
+            <property name="placeholderText">
+             <string>Mật khẩu</string>
+            </property>
+            <property name="authInput" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+
+          <item>
+           <widget class="QLineEdit" name="input_reg_confirm_password">
+            <property name="echoMode">
+             <enum>QLineEdit::Password</enum>
+            </property>
+            <property name="placeholderText">
+             <string>Xác nhận mật khẩu</string>
+            </property>
+            <property name="authInput" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+
+          <item>
+           <spacer name="reg_pre_btn_spacer">
+            <property name="orientation">
+             <enum>Qt::Vertical</enum>
+            </property>
+            <property name="sizeType">
+             <enum>QSizePolicy::Fixed</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>20</width>
+              <height>6</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+
+          <item>
+           <widget class="QPushButton" name="btn_register">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>44</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>16777215</width>
+              <height>44</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Tạo Tài Khoản</string>
+            </property>
+            <property name="primaryAuthBtn" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+
+          <item>
+           <spacer name="reg_bottom_spacer">
+            <property name="orientation">
+             <enum>Qt::Vertical</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>20</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

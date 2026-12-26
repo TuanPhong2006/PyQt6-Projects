@@ -1,0 +1,553 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1260</width>
+    <height>712</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1260</width>
+    <height>712</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>1260</width>
+    <height>712</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>HaiDang - Quản lý kho món ăn</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow, QWidget#centralwidget {
+    background-color: #EEF6EE;
+}
+QLineEdit, QComboBox {
+    background-color: #FAFDFA;
+    color: #0F172A;
+    border: 1.5px solid #9AD9AE;
+    border-radius: 9px;
+    padding: 4px 12px;
+    font: 11pt "Segoe UI";
+}
+QLineEdit:focus, QComboBox:focus {
+    border: 1.5px solid #16A34A;
+    background-color: #FFFFFF;
+}
+QTableWidget {
+    background-color: #FFFFFF;
+    alternate-background-color: #FAFDFA;
+    border: 1px solid #DCEFE0;
+    border-radius: 12px;
+    gridline-color: #EFF7F0;
+    font: 10.5pt "Segoe UI";
+    color: #0F172A;
+    selection-background-color: #E3F6E7;
+    selection-color: #1B5E35;
+}
+QTableWidget::item {
+    padding: 5px;
+}
+QHeaderView::section {
+    background-color: #F1FAF3;
+    color: #1B5E35;
+    font: 600 10.5pt "Segoe UI";
+    padding: 10px 8px;
+    border: none;
+    border-bottom: 1.5px solid #C3E8CC;
+}
+QComboBox::drop-down {
+    border: none;
+    width: 30px;
+}
+QComboBox::down-arrow {
+    image: url(assets:arrow_down.svg);
+    width: 12px;
+    height: 8px;
+}
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    border: 1px solid #D3E9D8;
+    selection-background-color: #E3F6E7;
+    selection-color: #1B5E35;
+    outline: 0;
+}
+QScrollBar:vertical {
+    background: transparent;
+    width: 10px;
+    margin: 4px 2px;
+}
+QScrollBar::handle:vertical {
+    background: #C3E8CC;
+    border-radius: 3px;
+    min-height: 30px;
+}
+QScrollBar::handle:vertical:hover {
+    background: #9AD9AE;
+}
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
+    background: none;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QFrame" name="card_list">
+    <property name="geometry">
+     <rect>
+      <x>28</x>
+      <y>20</y>
+      <width>730</width>
+      <height>672</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QFrame#card_list {
+    background-color: #FFFFFF;
+    border: 1px solid #DCEFE0;
+    border-radius: 16px;
+}</string>
+    </property>
+    <widget class="QLabel" name="label_8">
+     <property name="geometry">
+      <rect>
+       <x>26</x>
+       <y>20</y>
+       <width>520</width>
+       <height>42</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: transparent;
+color: #1B5E35;
+font: 75 18pt "Segoe UI";
+font-weight: bold;</string>
+     </property>
+     <property name="text">
+      <string>Kho món ăn dinh dưỡng</string>
+     </property>
+    </widget>
+    <widget class="QComboBox" name="combo_filter_meal">
+     <property name="geometry">
+      <rect>
+       <x>26</x>
+       <y>76</y>
+       <width>190</width>
+       <height>42</height>
+      </rect>
+     </property>
+     <item>
+      <property name="text">
+       <string>Tất cả</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>Bữa sáng</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>Bữa trưa</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>Bữa phụ</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>Bữa tối</string>
+      </property>
+     </item>
+    </widget>
+    <widget class="QLineEdit" name="line_search">
+     <property name="geometry">
+      <rect>
+       <x>230</x>
+       <y>76</y>
+       <width>474</width>
+       <height>42</height>
+      </rect>
+     </property>
+     <property name="placeholderText">
+      <string>Tìm kiếm tên món ăn...</string>
+     </property>
+    </widget>
+    <widget class="QTableWidget" name="table_foods">
+     <property name="geometry">
+      <rect>
+       <x>26</x>
+       <y>134</y>
+       <width>678</width>
+       <height>452</height>
+      </rect>
+     </property>
+     <property name="editTriggers">
+      <set>QAbstractItemView::NoEditTriggers</set>
+     </property>
+     <property name="selectionMode">
+      <enum>QAbstractItemView::SingleSelection</enum>
+     </property>
+     <property name="selectionBehavior">
+      <enum>QAbstractItemView::SelectRows</enum>
+     </property>
+     <column>
+      <property name="text">
+       <string>Tên món ăn</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Bữa ăn</string>
+      </property>
+     </column>
+     <column>
+      <property name="text">
+       <string>Calo</string>
+      </property>
+     </column>
+    </widget>
+    <widget class="QLabel" name="lbl_food_count">
+     <property name="geometry">
+      <rect>
+       <x>26</x>
+       <y>606</y>
+       <width>380</width>
+       <height>34</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: transparent;
+color: #475569;
+font: 10.5pt "Segoe UI";</string>
+     </property>
+     <property name="text">
+      <string>Tổng số món: 0</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_3">
+     <property name="geometry">
+      <rect>
+       <x>484</x>
+       <y>602</y>
+       <width>220</width>
+       <height>46</height>
+      </rect>
+     </property>
+     <property name="cursor">
+      <cursorShape>PointingHandCursor</cursorShape>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    background-color: #FEF2F2;
+    color: #DC2626;
+    border: 1.5px solid #F87171;
+    font: 75 11pt "Segoe UI";
+    font-weight: bold;
+    border-radius: 10px;
+}
+QPushButton:hover {
+    background-color: #FEE2E2;
+}</string>
+     </property>
+     <property name="text">
+      <string>- Xoá món đang chọn</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QFrame" name="card_add">
+    <property name="geometry">
+     <rect>
+      <x>782</x>
+      <y>20</y>
+      <width>450</width>
+      <height>672</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QFrame#card_add {
+    background-color: #FFFFFF;
+    border: 1px solid #DCEFE0;
+    border-radius: 16px;
+}</string>
+    </property>
+    <widget class="QLabel" name="label">
+     <property name="geometry">
+      <rect>
+       <x>28</x>
+       <y>20</y>
+       <width>394</width>
+       <height>42</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: transparent;
+color: #16A34A;
+font: 75 18pt "Segoe UI";
+font-weight: bold;</string>
+     </property>
+     <property name="text">
+      <string>Thêm món ăn mới</string>
+     </property>
+    </widget>
+    <widget class="QFrame" name="frame_preview">
+     <property name="geometry">
+      <rect>
+       <x>28</x>
+       <y>74</y>
+       <width>394</width>
+       <height>126</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QFrame#frame_preview {
+    background-color: #F1FAF3;
+    border: 1px solid #C3E8CC;
+    border-radius: 14px;
+}</string>
+     </property>
+     <widget class="QLabel" name="lbl_meal_preview">
+      <property name="geometry">
+       <rect>
+        <x>16</x>
+        <y>13</y>
+        <width>100</width>
+        <height>100</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: #FFFFFF;
+border: 1px solid #C3E8CC;
+border-radius: 12px;</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+      <property name="text">
+       <string />
+      </property>
+     </widget>
+     <widget class="QLabel" name="lbl_preview_title">
+      <property name="geometry">
+       <rect>
+        <x>132</x>
+        <y>24</y>
+        <width>244</width>
+        <height>28</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: transparent;
+color: #1B5E35;
+font: 700 12pt "Segoe UI";</string>
+      </property>
+      <property name="text">
+       <string>Minh hoạ: Bữa sáng</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="lbl_preview_caption">
+      <property name="geometry">
+       <rect>
+        <x>132</x>
+        <y>56</y>
+        <width>244</width>
+        <height>52</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: transparent;
+color: #475569;
+font: 9.5pt "Segoe UI";</string>
+      </property>
+      <property name="wordWrap">
+       <bool>true</bool>
+      </property>
+      <property name="text">
+       <string>Ảnh minh hoạ tự động thay đổi theo bữa ăn bạn đang chọn.</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QLabel" name="label_4">
+     <property name="geometry">
+      <rect>
+       <x>28</x>
+       <y>222</y>
+       <width>291</width>
+       <height>26</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: transparent;
+color: #1B5E35;
+font: 600 11.5pt "Segoe UI";</string>
+     </property>
+     <property name="text">
+      <string>Chọn bữa ăn</string>
+     </property>
+    </widget>
+    <widget class="QComboBox" name="comboBox">
+     <property name="geometry">
+      <rect>
+       <x>28</x>
+       <y>254</y>
+       <width>394</width>
+       <height>44</height>
+      </rect>
+     </property>
+     <item>
+      <property name="text">
+       <string>Bữa sáng</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>Bữa trưa</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>Bữa phụ</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>Bữa tối</string>
+      </property>
+     </item>
+    </widget>
+    <widget class="QLabel" name="label_5">
+     <property name="geometry">
+      <rect>
+       <x>28</x>
+       <y>318</y>
+       <width>291</width>
+       <height>26</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: transparent;
+color: #1B5E35;
+font: 600 11.5pt "Segoe UI";</string>
+     </property>
+     <property name="text">
+      <string>Tên món</string>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="lineEdit">
+     <property name="geometry">
+      <rect>
+       <x>28</x>
+       <y>350</y>
+       <width>394</width>
+       <height>44</height>
+      </rect>
+     </property>
+     <property name="placeholderText">
+      <string>VD: Cơm ức gà áp chảo</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_6">
+     <property name="geometry">
+      <rect>
+       <x>28</x>
+       <y>414</y>
+       <width>291</width>
+       <height>26</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: transparent;
+color: #1B5E35;
+font: 600 11.5pt "Segoe UI";</string>
+     </property>
+     <property name="text">
+      <string>Lượng calo (kcal)</string>
+     </property>
+    </widget>
+    <widget class="QLineEdit" name="lineEdit_2">
+     <property name="geometry">
+      <rect>
+       <x>28</x>
+       <y>446</y>
+       <width>394</width>
+       <height>44</height>
+      </rect>
+     </property>
+     <property name="placeholderText">
+      <string>VD: 450</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton">
+     <property name="geometry">
+      <rect>
+       <x>28</x>
+       <y>518</y>
+       <width>394</width>
+       <height>54</height>
+      </rect>
+     </property>
+     <property name="cursor">
+      <cursorShape>PointingHandCursor</cursorShape>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:0, stop:0 #16A34A, stop:1 #34C46A);
+    color: #FFFFFF;
+    font: 75 13pt "Segoe UI";
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+}
+QPushButton:hover {
+    background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:0, stop:0 #0F766E, stop:1 #16A34A);
+}</string>
+     </property>
+     <property name="text">
+      <string>+ Thêm vào kho món</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_2">
+     <property name="geometry">
+      <rect>
+       <x>28</x>
+       <y>602</y>
+       <width>394</width>
+       <height>46</height>
+      </rect>
+     </property>
+     <property name="cursor">
+      <cursorShape>PointingHandCursor</cursorShape>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    background-color: #FFFFFF;
+    color: #16A34A;
+    border: 1.5px solid #34C46A;
+    font: 75 12pt "Segoe UI";
+    font-weight: bold;
+    border-radius: 10px;
+}
+QPushButton:hover {
+    background-color: #E3F6E7;
+}</string>
+     </property>
+     <property name="text">
+      <string>Quay lại thực đơn</string>
+     </property>
+    </widget>
+   </widget>
+  </widget>
+  </widget>
+ <resources />
+ <connections />
+</ui>

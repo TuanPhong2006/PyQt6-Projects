@@ -1,0 +1,989 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>HistoryPage</class>
+ <widget class="QWidget" name="HistoryPage">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>720</width>
+    <height>760</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>680</width>
+    <height>700</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>SnackVibe — Lịch sử đơn hàng</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#HistoryPage {
+    background-color: #F8F6F2;
+    font-family: "Nunito", "Segoe UI", sans-serif;
+    color: #1E1E24;
+}
+
+/* Top Header */
+QLabel#lbl_history_title {
+    color: #1E1E24;
+    font-size: 20px;
+    font-weight: 800;
+    background: transparent;
+}
+
+QComboBox#combo_status_filter {
+    background-color: #FFFFFF;
+    color: #1E1E24;
+    border: 1px solid #ECE8E0;
+    border-radius: 12px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+QComboBox#combo_status_filter:hover {
+    border: 1px solid #FF6B35;
+}
+
+QComboBox#combo_status_filter::drop-down {
+    border: none;
+    width: 24px;
+}
+
+QComboBox#combo_status_filter QAbstractItemView {
+    background-color: #FFFFFF;
+    border: 1px solid #ECE8E0;
+    selection-background-color: #FFF0E8;
+    selection-color: #FF6B35;
+}
+
+QLineEdit#input_date_search {
+    background-color: #FFFFFF;
+    color: #1E1E24;
+    border: 1px solid #ECE8E0;
+    border-radius: 12px;
+    padding: 7px 12px;
+    font-size: 12px;
+    selection-background-color: #FFB800;
+}
+
+QLineEdit#input_date_search:focus {
+    border: 1px solid #FF6B35;
+}
+
+/* Scrollable History List */
+QScrollArea#scroll_history,
+QWidget#scroll_history_contents {
+    background: transparent;
+    border: none;
+}
+
+QScrollBar:vertical {
+    background: transparent;
+    width: 6px;
+    margin: 2px 0px;
+}
+
+QScrollBar::handle:vertical {
+    background: #DDD6CC;
+    border-radius: 3px;
+    min-height: 24px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #FF6B35;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical {
+    background: none;
+}
+
+/* Order Cards */
+QFrame[historyCard="true"] {
+    background-color: #FFFFFF;
+    border: 1px solid #ECE8E0;
+    border-radius: 14px;
+}
+
+QFrame[historyCard="true"]:hover {
+    border: 1px solid #FFB800;
+}
+
+QLabel[orderMeta="true"] {
+    color: #5A564E;
+    font-size: 12px;
+    font-weight: 700;
+    background: transparent;
+}
+
+QLabel[statusBadge="completed"] {
+    background-color: #2ECC71;
+    color: #FFFFFF;
+    border-radius: 10px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+QLabel[statusBadge="cancelled"] {
+    background-color: #FFE8E8;
+    color: #D9383A;
+    border-radius: 10px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+QLabel[orderThumb="true"] {
+    background-color: #FFF7EC;
+    border: 1px solid #F0EAE1;
+    border-radius: 12px;
+    font-size: 26px;
+}
+
+QLabel[orderItems="true"] {
+    color: #1E1E24;
+    font-size: 13px;
+    font-weight: 700;
+    background: transparent;
+}
+
+QLabel[orderSub="true"] {
+    color: #7A7A85;
+    font-size: 11px;
+    background: transparent;
+}
+
+QLabel[orderTotal="true"] {
+    color: #FF6B35;
+    font-size: 15px;
+    font-weight: 800;
+    background: transparent;
+}
+
+QFrame[cardDivider="true"] {
+    background-color: #F2EEE7;
+    border: none;
+    min-height: 1px;
+    max-height: 1px;
+}
+
+QPushButton[rateBtn="true"] {
+    background-color: #FFF8EE;
+    color: #B86B00;
+    border: 1px solid #FFE29A;
+    border-radius: 14px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+QPushButton[rateBtn="true"]:hover {
+    background-color: #FFB800;
+    color: #1E1E24;
+    border: 1px solid #FFB800;
+}
+
+QPushButton[secondaryBtn="true"] {
+    background-color: #F8F6F2;
+    color: #5A564E;
+    border: 1px solid #ECE8E0;
+    border-radius: 14px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+QPushButton[secondaryBtn="true"]:hover {
+    border: 1px solid #FF6B35;
+    color: #FF6B35;
+}
+
+QPushButton[reorderBtn="true"] {
+    background-color: #FF6B35;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 14px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+QPushButton[reorderBtn="true"]:hover {
+    background-color: #FFB800;
+    color: #1E1E24;
+}
+
+QPushButton[reorderBtn="true"]:pressed {
+    background-color: #D94E1F;
+    color: #FFFFFF;
+}</string>
+  </property>
+  <layout class="QVBoxLayout" name="history_root_layout">
+   <property name="spacing">
+    <number>14</number>
+   </property>
+   <property name="leftMargin">
+    <number>22</number>
+   </property>
+   <property name="topMargin">
+    <number>18</number>
+   </property>
+   <property name="rightMargin">
+    <number>22</number>
+   </property>
+   <property name="bottomMargin">
+    <number>18</number>
+   </property>
+
+   <!-- TOP HEADER -->
+   <item>
+    <layout class="QHBoxLayout" name="top_header_layout">
+     <property name="spacing">
+      <number>10</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="lbl_history_title">
+       <property name="text">
+        <string>Lịch Sử Đơn Hàng</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="header_spacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QComboBox" name="combo_status_filter">
+       <property name="minimumSize">
+        <size>
+         <width>145</width>
+         <height>36</height>
+        </size>
+       </property>
+       <item>
+        <property name="text">
+         <string>Tất cả trạng thái</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Hoàn thành</string>
+        </property>
+       </item>
+       <item>
+        <property name="text">
+         <string>Đã hủy</string>
+        </property>
+       </item>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="input_date_search">
+       <property name="minimumSize">
+        <size>
+         <width>185</width>
+         <height>36</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>210</width>
+         <height>36</height>
+        </size>
+       </property>
+       <property name="placeholderText">
+        <string>🔍 Tìm ngày hoặc mã đơn...</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+
+   <!-- SCROLLABLE ORDER HISTORY LIST -->
+   <item>
+    <widget class="QScrollArea" name="scroll_history">
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <property name="horizontalScrollBarPolicy">
+      <enum>Qt::ScrollBarAlwaysOff</enum>
+     </property>
+     <property name="widgetResizable">
+      <bool>true</bool>
+     </property>
+     <widget class="QWidget" name="scroll_history_contents">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>676</width>
+        <height>660</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="history_list_layout">
+       <property name="spacing">
+        <number>14</number>
+       </property>
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>6</number>
+       </property>
+       <property name="bottomMargin">
+        <number>8</number>
+       </property>
+
+       <!-- ORDER CARD 1 -->
+       <item>
+        <widget class="QFrame" name="card_order_1">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="historyCard" stdset="0">
+          <bool>true</bool>
+         </property>
+         <layout class="QVBoxLayout" name="order_1_layout">
+          <property name="spacing">
+           <number>10</number>
+          </property>
+          <property name="leftMargin">
+           <number>16</number>
+          </property>
+          <property name="topMargin">
+           <number>14</number>
+          </property>
+          <property name="rightMargin">
+           <number>16</number>
+          </property>
+          <property name="bottomMargin">
+           <number>14</number>
+          </property>
+
+          <!-- Top Row -->
+          <item>
+           <layout class="QHBoxLayout" name="order_1_top_row">
+            <item>
+             <widget class="QLabel" name="lbl_order_meta_1">
+              <property name="text">
+               <string>#SV202645 • 14/12/2026 15:30</string>
+              </property>
+              <property name="orderMeta" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="order_1_top_spacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>10</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_order_status_1">
+              <property name="text">
+               <string>Hoàn thành</string>
+              </property>
+              <property name="statusBadge" stdset="0">
+               <string>completed</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+
+          <!-- Middle Row -->
+          <item>
+           <layout class="QHBoxLayout" name="order_1_mid_row">
+            <property name="spacing">
+             <number>12</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lbl_order_thumb_1">
+              <property name="minimumSize">
+               <size>
+                <width>58</width>
+                <height>58</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>58</width>
+                <height>58</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>🥙</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="orderThumb" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QVBoxLayout" name="order_1_info_col">
+              <property name="spacing">
+               <number>4</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="lbl_order_items_1">
+                <property name="text">
+                 <string>2x Bánh tráng trộn đặc biệt, 1x Trà sữa matcha</string>
+                </property>
+                <property name="wordWrap">
+                 <bool>true</bool>
+                </property>
+                <property name="orderItems" stdset="0">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="lbl_order_sub_1">
+                <property name="text">
+                 <string>Quán Cô Ba • Giao tới 123 Lê Duẩn • MoMo</string>
+                </property>
+                <property name="orderSub" stdset="0">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <spacer name="order_1_mid_spacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_order_total_1">
+              <property name="text">
+               <string>85.000đ</string>
+              </property>
+              <property name="orderTotal" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+
+          <item>
+           <widget class="QFrame" name="order_1_divider">
+            <property name="cardDivider" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+
+          <!-- Bottom Action Row -->
+          <item>
+           <layout class="QHBoxLayout" name="order_1_action_row">
+            <property name="spacing">
+             <number>10</number>
+            </property>
+            <item>
+             <spacer name="order_1_action_spacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btn_rate_order">
+              <property name="text">
+               <string>Đánh giá ⭐</string>
+              </property>
+              <property name="rateBtn" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btn_reorder">
+              <property name="text">
+               <string>Đặt Lại</string>
+              </property>
+              <property name="reorderBtn" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- ORDER CARD 2 -->
+       <item>
+        <widget class="QFrame" name="card_order_2">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="historyCard" stdset="0">
+          <bool>true</bool>
+         </property>
+         <layout class="QVBoxLayout" name="order_2_layout">
+          <property name="spacing">
+           <number>10</number>
+          </property>
+          <property name="leftMargin">
+           <number>16</number>
+          </property>
+          <property name="topMargin">
+           <number>14</number>
+          </property>
+          <property name="rightMargin">
+           <number>16</number>
+          </property>
+          <property name="bottomMargin">
+           <number>14</number>
+          </property>
+
+          <item>
+           <layout class="QHBoxLayout" name="order_2_top_row">
+            <item>
+             <widget class="QLabel" name="lbl_order_meta_2">
+              <property name="text">
+               <string>#SV202612 • 12/12/2026 19:45</string>
+              </property>
+              <property name="orderMeta" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="order_2_top_spacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>10</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_order_status_2">
+              <property name="text">
+               <string>Hoàn thành</string>
+              </property>
+              <property name="statusBadge" stdset="0">
+               <string>completed</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+
+          <item>
+           <layout class="QHBoxLayout" name="order_2_mid_row">
+            <property name="spacing">
+             <number>12</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lbl_order_thumb_2">
+              <property name="minimumSize">
+               <size>
+                <width>58</width>
+                <height>58</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>58</width>
+                <height>58</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>🍗</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="orderThumb" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QVBoxLayout" name="order_2_info_col">
+              <property name="spacing">
+               <number>4</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="lbl_order_items_2">
+                <property name="text">
+                 <string>1x Gà rán sốt cay phô mai, 1x Khoai tây lắc</string>
+                </property>
+                <property name="wordWrap">
+                 <bool>true</bool>
+                </property>
+                <property name="orderItems" stdset="0">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="lbl_order_sub_2">
+                <property name="text">
+                 <string>Crispy Vibe • Giao tới 123 Lê Duẩn • Tiền mặt</string>
+                </property>
+                <property name="orderSub" stdset="0">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <spacer name="order_2_mid_spacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_order_total_2">
+              <property name="text">
+               <string>75.000đ</string>
+              </property>
+              <property name="orderTotal" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+
+          <item>
+           <widget class="QFrame" name="order_2_divider">
+            <property name="cardDivider" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+
+          <item>
+           <layout class="QHBoxLayout" name="order_2_action_row">
+            <property name="spacing">
+             <number>10</number>
+            </property>
+            <item>
+             <spacer name="order_2_action_spacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btn_rate_order_2">
+              <property name="text">
+               <string>Đánh giá ⭐</string>
+              </property>
+              <property name="rateBtn" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btn_reorder_2">
+              <property name="text">
+               <string>Đặt Lại</string>
+              </property>
+              <property name="reorderBtn" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- ORDER CARD 3 -->
+       <item>
+        <widget class="QFrame" name="card_order_3">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="historyCard" stdset="0">
+          <bool>true</bool>
+         </property>
+         <layout class="QVBoxLayout" name="order_3_layout">
+          <property name="spacing">
+           <number>10</number>
+          </property>
+          <property name="leftMargin">
+           <number>16</number>
+          </property>
+          <property name="topMargin">
+           <number>14</number>
+          </property>
+          <property name="rightMargin">
+           <number>16</number>
+          </property>
+          <property name="bottomMargin">
+           <number>14</number>
+          </property>
+
+          <item>
+           <layout class="QHBoxLayout" name="order_3_top_row">
+            <item>
+             <widget class="QLabel" name="lbl_order_meta_3">
+              <property name="text">
+               <string>#SV202598 • 10/12/2026 14:10</string>
+              </property>
+              <property name="orderMeta" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="order_3_top_spacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>10</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_order_status_3">
+              <property name="text">
+               <string>Đã hủy</string>
+              </property>
+              <property name="statusBadge" stdset="0">
+               <string>cancelled</string>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+
+          <item>
+           <layout class="QHBoxLayout" name="order_3_mid_row">
+            <property name="spacing">
+             <number>12</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lbl_order_thumb_3">
+              <property name="minimumSize">
+               <size>
+                <width>58</width>
+                <height>58</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>58</width>
+                <height>58</height>
+               </size>
+              </property>
+              <property name="text">
+               <string>🧋</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="orderThumb" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QVBoxLayout" name="order_3_info_col">
+              <property name="spacing">
+               <number>4</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="lbl_order_items_3">
+                <property name="text">
+                 <string>2x Trà đào cam sả, 1x Xiên que thập cẩm</string>
+                </property>
+                <property name="wordWrap">
+                 <bool>true</bool>
+                </property>
+                <property name="orderItems" stdset="0">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="lbl_order_sub_3">
+                <property name="text">
+                 <string>Mochi House • Đã hủy bởi người dùng</string>
+                </property>
+                <property name="orderSub" stdset="0">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <spacer name="order_3_mid_spacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>20</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_order_total_3">
+              <property name="text">
+               <string>58.000đ</string>
+              </property>
+              <property name="orderTotal" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+
+          <item>
+           <widget class="QFrame" name="order_3_divider">
+            <property name="cardDivider" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+
+          <item>
+           <layout class="QHBoxLayout" name="order_3_action_row">
+            <property name="spacing">
+             <number>10</number>
+            </property>
+            <item>
+             <spacer name="order_3_action_spacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btn_order_detail_3">
+              <property name="text">
+               <string>Chi tiết</string>
+              </property>
+              <property name="secondaryBtn" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="btn_reorder_3">
+              <property name="text">
+               <string>Đặt Lại</string>
+              </property>
+              <property name="reorderBtn" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <item>
+        <spacer name="history_bottom_spacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>20</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

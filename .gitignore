@@ -1,0 +1,4 @@
+# Thư viện và file tạm của Python
+.venv/
+__pycache__/
+.pytest_cache/

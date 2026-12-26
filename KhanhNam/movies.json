@@ -1,0 +1,106 @@
+[
+    {
+        "ma": "P01",
+        "ten": "Lật Mặt 7",
+        "the_loai": "Tình cảm",
+        "nam": 2024,
+        "dao_dien": "Lý Hải",
+        "danh_gia": 8
+    },
+    {
+        "ma": "P02",
+        "ten": "Inside Out 2",
+        "the_loai": "Hoạt hình",
+        "nam": 2024,
+        "dao_dien": "Kelsey Mann",
+        "danh_gia": 9
+    },
+    {
+        "ma": "P03",
+        "ten": "Interstellar",
+        "the_loai": "Khoa học viễn tưởng",
+        "nam": 2014,
+        "dao_dien": "Christopher Nolan",
+        "danh_gia": 10
+    },
+    {
+        "ma": "P04",
+        "ten": "Mai",
+        "the_loai": "Tình cảm",
+        "nam": 2024,
+        "dao_dien": "Trấn Thành",
+        "danh_gia": 7
+    },
+    {
+        "ma": "P05",
+        "ten": "Avengers: Endgame",
+        "the_loai": "Hành động",
+        "nam": 2019,
+        "dao_dien": "Anthony Russo, Joe Russo",
+        "danh_gia": 9
+    },
+    {
+        "ma": "P06",
+        "ten": "Morbius",
+        "the_loai": "Hành động",
+        "nam": 2022,
+        "dao_dien": "Daniel Espinosa",
+        "danh_gia": 4
+    },
+    {
+        "ma": "P07",
+        "ten": "Vùng đất linh hồn",
+        "the_loai": "Hoạt hình",
+        "nam": 2001,
+        "dao_dien": "Hayao Miyazaki",
+        "danh_gia": 10
+    },
+    {
+        "ma": "P08",
+        "ten": "Doraemon: Nobita và vùng đất lý tưởng trên bầu trời",
+        "the_loai": "Hoạt hình",
+        "nam": 2023,
+        "dao_dien": "Takumi Dōyama",
+        "danh_gia": 8
+    },
+    {
+        "ma": "P09",
+        "ten": "Ám ảnh kinh hoàng",
+        "the_loai": "Kinh dị",
+        "nam": 2013,
+        "dao_dien": "James Wan",
+        "danh_gia": 8
+    },
+    {
+        "ma": "P10",
+        "ten": "Cám",
+        "the_loai": "Kinh dị",
+        "nam": 2024,
+        "dao_dien": "Trần Hữu Tấn",
+        "danh_gia": 6
+    },
+    {
+        "ma": "P11",
+        "ten": "Bố Già",
+        "the_loai": "Hài",
+        "nam": 2021,
+        "dao_dien": "Trấn Thành, Vũ Ngọc Đãng",
+        "danh_gia": 7
+    },
+    {
+        "ma": "P12",
+        "ten": "Ở nhà một mình",
+        "the_loai": "Hài",
+        "nam": 1990,
+        "dao_dien": "Chris Columbus",
+        "danh_gia": 8
+    },
+    {
+        "ma": "P13",
+        "ten": "Dune: Hành tinh cát – Phần 2",
+        "the_loai": "Khoa học viễn tưởng",
+        "nam": 2024,
+        "dao_dien": "Denis Villeneuve",
+        "danh_gia": 9
+    }
+]

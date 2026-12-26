@@ -1,0 +1,1161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DealsPage</class>
+ <widget class="QWidget" name="DealsPage">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>720</width>
+    <height>760</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>680</width>
+    <height>700</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>SnackVibe — Kho Voucher &amp; Khuyến Mãi</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#DealsPage {
+    background-color: #F8F6F2;
+    font-family: "Nunito", "Segoe UI", sans-serif;
+    color: #1E1E24;
+}
+
+/* Top Gradient Banner */
+QFrame#top_banner_card {
+    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #FF6B35, stop:1 #FFB800);
+    border: none;
+    border-radius: 16px;
+}
+
+QLabel#lbl_banner_title {
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 800;
+    background: transparent;
+}
+
+QLabel#lbl_banner_subtitle {
+    color: #FFFDF9;
+    font-size: 12px;
+    font-weight: 600;
+    background: transparent;
+}
+
+QLineEdit#input_event_code {
+    background-color: #FFFFFF;
+    color: #1E1E24;
+    border: none;
+    border-radius: 12px;
+    padding: 9px 14px;
+    font-size: 13px;
+    selection-background-color: #FFB800;
+}
+
+QPushButton#btn_save_voucher {
+    background-color: #1E1E24;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 9px 18px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+QPushButton#btn_save_voucher:hover {
+    background-color: #FFFFFF;
+    color: #FF6B35;
+}
+
+QPushButton#btn_save_voucher:pressed {
+    background-color: #FFF0E8;
+    color: #D94E1F;
+}
+
+/* Filter Pill Tabs */
+QPushButton[filterTab="true"] {
+    background-color: #FFFFFF;
+    color: #1E1E24;
+    border: 1px solid #ECE8E0;
+    border-radius: 16px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+QPushButton[filterTab="true"]:hover {
+    border: 1px solid #FF6B35;
+    color: #FF6B35;
+}
+
+QPushButton[filterTab="true"]:checked {
+    background-color: #FF6B35;
+    color: #FFFFFF;
+    border: 1px solid #FF6B35;
+}
+
+/* Scrollable Voucher Grid */
+QScrollArea#scroll_vouchers,
+QWidget#scroll_vouchers_contents {
+    background: transparent;
+    border: none;
+}
+
+QScrollBar:vertical {
+    background: transparent;
+    width: 6px;
+    margin: 2px 0px;
+}
+
+QScrollBar::handle:vertical {
+    background: #DDD6CC;
+    border-radius: 3px;
+    min-height: 24px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #FF6B35;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical {
+    background: none;
+}
+
+/* Ticket-Styled Voucher Cards */
+QFrame[voucherCard="true"] {
+    background-color: #FFFFFF;
+    border: 1px solid #ECE8E0;
+    border-radius: 14px;
+}
+
+QFrame[voucherCard="true"]:hover {
+    border: 1px solid #FFB800;
+}
+
+QFrame[ticketAccent="true"] {
+    background: transparent;
+    border: none;
+    border-left: 4px dashed #FF6B35;
+    min-width: 4px;
+    max-width: 4px;
+}
+
+QLabel[voucherBadge="true"] {
+    background-color: #FFF0E8;
+    color: #FF6B35;
+    border: 1px solid #FFD6C2;
+    border-radius: 9px;
+    padding: 3px 9px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+QLabel[voucherBadgeShip="true"] {
+    background-color: #FFF3D1;
+    color: #B86B00;
+    border: 1px solid #FFE29A;
+    border-radius: 9px;
+    padding: 3px 9px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+QLabel[voucherTitle="true"] {
+    color: #1E1E24;
+    font-size: 13px;
+    font-weight: 800;
+    background: transparent;
+}
+
+QLabel[voucherCond="true"] {
+    color: #7A7A85;
+    font-size: 11px;
+    background: transparent;
+}
+
+QPushButton[voucherAction="use"] {
+    background-color: #FF6B35;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 13px;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+QPushButton[voucherAction="use"]:hover {
+    background-color: #FFB800;
+    color: #1E1E24;
+}
+
+QPushButton[voucherAction="use"]:pressed {
+    background-color: #D94E1F;
+    color: #FFFFFF;
+}
+
+QPushButton[voucherAction="saved"] {
+    background-color: #F4F0EA;
+    color: #7A7A85;
+    border: 1px solid #E6E0D6;
+    border-radius: 13px;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+QPushButton[voucherAction="saved"]:hover {
+    background-color: #FFF0E8;
+    color: #FF6B35;
+    border: 1px solid #FF6B35;
+}</string>
+  </property>
+  <layout class="QVBoxLayout" name="deals_root_layout">
+   <property name="spacing">
+    <number>14</number>
+   </property>
+   <property name="leftMargin">
+    <number>22</number>
+   </property>
+   <property name="topMargin">
+    <number>18</number>
+   </property>
+   <property name="rightMargin">
+    <number>22</number>
+   </property>
+   <property name="bottomMargin">
+    <number>18</number>
+   </property>
+
+   <!-- TOP GRADIENT BANNER -->
+   <item>
+    <widget class="QFrame" name="top_banner_card">
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <layout class="QVBoxLayout" name="top_banner_layout">
+      <property name="spacing">
+       <number>8</number>
+      </property>
+      <property name="leftMargin">
+       <number>20</number>
+      </property>
+      <property name="topMargin">
+       <number>18</number>
+      </property>
+      <property name="rightMargin">
+       <number>20</number>
+      </property>
+      <property name="bottomMargin">
+       <number>18</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="lbl_banner_title">
+        <property name="text">
+         <string>🎟️ KHO VOUCHER ĂN VẶT</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="lbl_banner_subtitle">
+        <property name="text">
+         <string>Thu thập mã giảm giá độc quyền và freeship mỗi ngày cùng SnackVibe</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="promo_input_row">
+        <property name="spacing">
+         <number>10</number>
+        </property>
+        <property name="topMargin">
+         <number>4</number>
+        </property>
+        <item>
+         <widget class="QLineEdit" name="input_event_code">
+          <property name="placeholderText">
+           <string>Nhập mã giảm giá từ sự kiện...</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btn_save_voucher">
+          <property name="text">
+           <string>Lưu mã</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+
+   <!-- FILTER TABS -->
+   <item>
+    <layout class="QHBoxLayout" name="filter_tabs_layout">
+     <property name="spacing">
+      <number>8</number>
+     </property>
+     <item>
+      <widget class="QPushButton" name="btn_filter_all">
+       <property name="text">
+        <string>Tất cả mã</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+       <property name="autoExclusive">
+        <bool>true</bool>
+       </property>
+       <property name="filterTab" stdset="0">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_filter_freeship">
+       <property name="text">
+        <string>🚚 Freeship</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+       <property name="autoExclusive">
+        <bool>true</bool>
+       </property>
+       <property name="filterTab" stdset="0">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_filter_food">
+       <property name="text">
+        <string>🍔 Giảm món ăn</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+       <property name="autoExclusive">
+        <bool>true</bool>
+       </property>
+       <property name="filterTab" stdset="0">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btn_filter_new_user">
+       <property name="text">
+        <string>✨ Khách hàng mới</string>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+       <property name="autoExclusive">
+        <bool>true</bool>
+       </property>
+       <property name="filterTab" stdset="0">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="filter_tabs_spacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </item>
+
+   <!-- 2-COLUMN VOUCHER GRID -->
+   <item>
+    <widget class="QScrollArea" name="scroll_vouchers">
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <property name="horizontalScrollBarPolicy">
+      <enum>Qt::ScrollBarAlwaysOff</enum>
+     </property>
+     <property name="widgetResizable">
+      <bool>true</bool>
+     </property>
+     <widget class="QWidget" name="scroll_vouchers_contents">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>676</width>
+        <height>520</height>
+       </rect>
+      </property>
+      <layout class="QGridLayout" name="grid_vouchers">
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>6</number>
+       </property>
+       <property name="bottomMargin">
+        <number>6</number>
+       </property>
+       <property name="horizontalSpacing">
+        <number>14</number>
+       </property>
+       <property name="verticalSpacing">
+        <number>14</number>
+       </property>
+
+       <!-- Voucher Card 1 -->
+       <item row="0" column="0">
+        <widget class="QFrame" name="card_voucher_1">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="voucherCard" stdset="0">
+          <bool>true</bool>
+         </property>
+         <layout class="QHBoxLayout" name="voucher_1_outer">
+          <property name="spacing">
+           <number>12</number>
+          </property>
+          <property name="leftMargin">
+           <number>10</number>
+          </property>
+          <property name="topMargin">
+           <number>12</number>
+          </property>
+          <property name="rightMargin">
+           <number>14</number>
+          </property>
+          <property name="bottomMargin">
+           <number>12</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="stub_accent_1">
+            <property name="ticketAccent" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="voucher_1_body">
+            <property name="spacing">
+             <number>6</number>
+            </property>
+            <item>
+             <layout class="QHBoxLayout" name="voucher_1_top">
+              <item>
+               <widget class="QLabel" name="lbl_voucher_value_1">
+                <property name="text">
+                 <string>GIẢM 30K</string>
+                </property>
+                <property name="voucherBadge" stdset="0">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="voucher_1_top_spacer">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>10</width>
+                  <height>10</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_voucher_title_1">
+              <property name="text">
+               <string>Đại Tiệc Bữa Xế Chiều</string>
+              </property>
+              <property name="voucherTitle" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_voucher_cond_1">
+              <property name="text">
+               <string>Cho đơn từ 80.000đ • HSD: 30/12/2026</string>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+              <property name="voucherCond" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="voucher_1_btn_row">
+              <item>
+               <spacer name="voucher_1_btn_spacer">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>10</width>
+                  <height>10</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btn_use_voucher_1">
+                <property name="text">
+                 <string>Dùng Ngay</string>
+                </property>
+                <property name="voucherAction" stdset="0">
+                 <string>use</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- Voucher Card 2 -->
+       <item row="0" column="1">
+        <widget class="QFrame" name="card_voucher_2">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="voucherCard" stdset="0">
+          <bool>true</bool>
+         </property>
+         <layout class="QHBoxLayout" name="voucher_2_outer">
+          <property name="spacing">
+           <number>12</number>
+          </property>
+          <property name="leftMargin">
+           <number>10</number>
+          </property>
+          <property name="topMargin">
+           <number>12</number>
+          </property>
+          <property name="rightMargin">
+           <number>14</number>
+          </property>
+          <property name="bottomMargin">
+           <number>12</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="stub_accent_2">
+            <property name="ticketAccent" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="voucher_2_body">
+            <property name="spacing">
+             <number>6</number>
+            </property>
+            <item>
+             <layout class="QHBoxLayout" name="voucher_2_top">
+              <item>
+               <widget class="QLabel" name="lbl_voucher_value_2">
+                <property name="text">
+                 <string>FREESHIP 15K</string>
+                </property>
+                <property name="voucherBadgeShip" stdset="0">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="voucher_2_top_spacer">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>10</width>
+                  <height>10</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_voucher_title_2">
+              <property name="text">
+               <string>Miễn Phí Vận Chuyển Vinh</string>
+              </property>
+              <property name="voucherTitle" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_voucher_cond_2">
+              <property name="text">
+               <string>Cho đơn từ 50.000đ • HSD: 30/12/2026</string>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+              <property name="voucherCond" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="voucher_2_btn_row">
+              <item>
+               <spacer name="voucher_2_btn_spacer">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>10</width>
+                  <height>10</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btn_use_voucher_2">
+                <property name="text">
+                 <string>Dùng Ngay</string>
+                </property>
+                <property name="voucherAction" stdset="0">
+                 <string>use</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- Voucher Card 3 -->
+       <item row="1" column="0">
+        <widget class="QFrame" name="card_voucher_3">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="voucherCard" stdset="0">
+          <bool>true</bool>
+         </property>
+         <layout class="QHBoxLayout" name="voucher_3_outer">
+          <property name="spacing">
+           <number>12</number>
+          </property>
+          <property name="leftMargin">
+           <number>10</number>
+          </property>
+          <property name="topMargin">
+           <number>12</number>
+          </property>
+          <property name="rightMargin">
+           <number>14</number>
+          </property>
+          <property name="bottomMargin">
+           <number>12</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="stub_accent_3">
+            <property name="ticketAccent" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="voucher_3_body">
+            <property name="spacing">
+             <number>6</number>
+            </property>
+            <item>
+             <layout class="QHBoxLayout" name="voucher_3_top">
+              <item>
+               <widget class="QLabel" name="lbl_voucher_value_3">
+                <property name="text">
+                 <string>GIẢM 50%</string>
+                </property>
+                <property name="voucherBadge" stdset="0">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="voucher_3_top_spacer">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>10</width>
+                  <height>10</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_voucher_title_3">
+              <property name="text">
+               <string>Chào Bạn Mới SnackVibe</string>
+              </property>
+              <property name="voucherTitle" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_voucher_cond_3">
+              <property name="text">
+               <string>Giảm tối đa 40.000đ • HSD: 31/12/2026</string>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+              <property name="voucherCond" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="voucher_3_btn_row">
+              <item>
+               <spacer name="voucher_3_btn_spacer">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>10</width>
+                  <height>10</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btn_use_voucher_3">
+                <property name="text">
+                 <string>Đã Lưu</string>
+                </property>
+                <property name="voucherAction" stdset="0">
+                 <string>saved</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- Voucher Card 4 -->
+       <item row="1" column="1">
+        <widget class="QFrame" name="card_voucher_4">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="voucherCard" stdset="0">
+          <bool>true</bool>
+         </property>
+         <layout class="QHBoxLayout" name="voucher_4_outer">
+          <property name="spacing">
+           <number>12</number>
+          </property>
+          <property name="leftMargin">
+           <number>10</number>
+          </property>
+          <property name="topMargin">
+           <number>12</number>
+          </property>
+          <property name="rightMargin">
+           <number>14</number>
+          </property>
+          <property name="bottomMargin">
+           <number>12</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="stub_accent_4">
+            <property name="ticketAccent" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="voucher_4_body">
+            <property name="spacing">
+             <number>6</number>
+            </property>
+            <item>
+             <layout class="QHBoxLayout" name="voucher_4_top">
+              <item>
+               <widget class="QLabel" name="lbl_voucher_value_4">
+                <property name="text">
+                 <string>GIẢM 20K</string>
+                </property>
+                <property name="voucherBadge" stdset="0">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="voucher_4_top_spacer">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>10</width>
+                  <height>10</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_voucher_title_4">
+              <property name="text">
+               <string>Combo Trà Sữa &amp; Gà Rán</string>
+              </property>
+              <property name="voucherTitle" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_voucher_cond_4">
+              <property name="text">
+               <string>Cho đơn từ 70.000đ • HSD: 28/12/2026</string>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+              <property name="voucherCond" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="voucher_4_btn_row">
+              <item>
+               <spacer name="voucher_4_btn_spacer">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>10</width>
+                  <height>10</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btn_use_voucher_4">
+                <property name="text">
+                 <string>Dùng Ngay</string>
+                </property>
+                <property name="voucherAction" stdset="0">
+                 <string>use</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- Voucher Card 5 -->
+       <item row="2" column="0">
+        <widget class="QFrame" name="card_voucher_5">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="voucherCard" stdset="0">
+          <bool>true</bool>
+         </property>
+         <layout class="QHBoxLayout" name="voucher_5_outer">
+          <property name="spacing">
+           <number>12</number>
+          </property>
+          <property name="leftMargin">
+           <number>10</number>
+          </property>
+          <property name="topMargin">
+           <number>12</number>
+          </property>
+          <property name="rightMargin">
+           <number>14</number>
+          </property>
+          <property name="bottomMargin">
+           <number>12</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="stub_accent_5">
+            <property name="ticketAccent" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="voucher_5_body">
+            <property name="spacing">
+             <number>6</number>
+            </property>
+            <item>
+             <layout class="QHBoxLayout" name="voucher_5_top">
+              <item>
+               <widget class="QLabel" name="lbl_voucher_value_5">
+                <property name="text">
+                 <string>FREESHIP 20K</string>
+                </property>
+                <property name="voucherBadgeShip" stdset="0">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="voucher_5_top_spacer">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>10</width>
+                  <height>10</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_voucher_title_5">
+              <property name="text">
+               <string>Freeship Khung Giờ Vàng</string>
+              </property>
+              <property name="voucherTitle" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_voucher_cond_5">
+              <property name="text">
+               <string>Áp dụng 14:00 - 17:00 • HSD: 30/12/2026</string>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+              <property name="voucherCond" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="voucher_5_btn_row">
+              <item>
+               <spacer name="voucher_5_btn_spacer">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>10</width>
+                  <height>10</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btn_use_voucher_5">
+                <property name="text">
+                 <string>Đã Lưu</string>
+                </property>
+                <property name="voucherAction" stdset="0">
+                 <string>saved</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- Voucher Card 6 -->
+       <item row="2" column="1">
+        <widget class="QFrame" name="card_voucher_6">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="voucherCard" stdset="0">
+          <bool>true</bool>
+         </property>
+         <layout class="QHBoxLayout" name="voucher_6_outer">
+          <property name="spacing">
+           <number>12</number>
+          </property>
+          <property name="leftMargin">
+           <number>10</number>
+          </property>
+          <property name="topMargin">
+           <number>12</number>
+          </property>
+          <property name="rightMargin">
+           <number>14</number>
+          </property>
+          <property name="bottomMargin">
+           <number>12</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="stub_accent_6">
+            <property name="ticketAccent" stdset="0">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="voucher_6_body">
+            <property name="spacing">
+             <number>6</number>
+            </property>
+            <item>
+             <layout class="QHBoxLayout" name="voucher_6_top">
+              <item>
+               <widget class="QLabel" name="lbl_voucher_value_6">
+                <property name="text">
+                 <string>GIẢM 15K</string>
+                </property>
+                <property name="voucherBadge" stdset="0">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="voucher_6_top_spacer">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>10</width>
+                  <height>10</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_voucher_title_6">
+              <property name="text">
+               <string>Bánh Tráng &amp; Xiên Que</string>
+              </property>
+              <property name="voucherTitle" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="lbl_voucher_cond_6">
+              <property name="text">
+               <string>Cho đơn từ 45.000đ • HSD: 29/12/2026</string>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+              <property name="voucherCond" stdset="0">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="voucher_6_btn_row">
+              <item>
+               <spacer name="voucher_6_btn_spacer">
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>10</width>
+                  <height>10</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btn_use_voucher_6">
+                <property name="text">
+                 <string>Dùng Ngay</string>
+                </property>
+                <property name="voucherAction" stdset="0">
+                 <string>use</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

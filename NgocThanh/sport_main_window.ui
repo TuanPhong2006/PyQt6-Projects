@@ -1,0 +1,1397 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SportMainWindow</class>
+ <widget class="QMainWindow" name="SportMainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1080</width>
+    <height>700</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>NgocThanh — Hệ Thống Quản Lý Cửa Hàng Thể Thao</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow#SportMainWindow,
+QWidget#centralwidget {
+    background-color: #F1F5F9;
+    color: #0F172A;
+    font-family: "Segoe UI", "Inter", Arial, sans-serif;
+}
+
+/* Left Sidebar */
+QFrame#sidebar_frame {
+    background-color: #141E2B;
+    border: none;
+    border-right: 1px solid #1E293B;
+}
+
+QFrame#sidebar_logo_dot {
+    background-color: #2563EB;
+    border-radius: 7px;
+    border: none;
+}
+
+QLabel#lbl_logo_mark {
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 800;
+    background-color: transparent;
+}
+
+QLabel#lbl_app_title {
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    background-color: transparent;
+}
+
+QLabel#lbl_app_tagline {
+    color: #64748B;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    background-color: transparent;
+}
+
+QLabel#lbl_nav_section {
+    color: #64748B;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding-left: 12px;
+    padding-top: 6px;
+    padding-bottom: 4px;
+    background-color: transparent;
+}
+
+QPushButton#btn_nav_dashboard,
+QPushButton#btn_nav_sales,
+QPushButton#btn_nav_products,
+QPushButton#btn_nav_orders,
+QPushButton#btn_nav_customers {
+    background-color: transparent;
+    color: #94A3B8;
+    border: none;
+    border-left: 3px solid transparent;
+    border-radius: 6px;
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+QPushButton#btn_nav_dashboard:hover,
+QPushButton#btn_nav_sales:hover,
+QPushButton#btn_nav_products:hover,
+QPushButton#btn_nav_orders:hover,
+QPushButton#btn_nav_customers:hover {
+    background-color: #1E293B;
+    color: #F8FAFC;
+}
+
+QPushButton#btn_nav_dashboard:checked,
+QPushButton#btn_nav_sales:checked,
+QPushButton#btn_nav_products:checked,
+QPushButton#btn_nav_orders:checked,
+QPushButton#btn_nav_customers:checked {
+    background-color: #1E293B;
+    color: #FFFFFF;
+    border-left: 3px solid #3B82F6;
+    font-weight: 700;
+}
+
+QFrame#sidebar_divider {
+    background-color: #243244;
+    border: none;
+}
+
+QFrame#user_badge_frame {
+    background-color: #1C2838;
+    border: 1px solid #2A394D;
+    border-radius: 8px;
+}
+
+QFrame#user_status_dot {
+    background-color: #22C55E;
+    border-radius: 4px;
+    border: none;
+}
+
+QLabel#lbl_user_badge {
+    color: #E2E8F0;
+    font-size: 12px;
+    font-weight: 600;
+    background-color: transparent;
+}
+
+QPushButton#btn_logout {
+    background-color: transparent;
+    color: #94A3B8;
+    border: 1px solid #2A394D;
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton#btn_logout:hover {
+    background-color: #263447;
+    color: #FFFFFF;
+    border: 1px solid #3B4E68;
+}
+
+/* Main Workspace */
+QStackedWidget#stackedWidget {
+    background-color: #F1F5F9;
+    border: none;
+}
+
+QFrame#top_header_bar {
+    background-color: #FFFFFF;
+    border: none;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+QLabel#lbl_page_title {
+    color: #0F172A;
+    font-size: 18px;
+    font-weight: 700;
+    background-color: transparent;
+}
+
+QLabel#lbl_page_subtitle {
+    color: #64748B;
+    font-size: 12px;
+    font-weight: 400;
+    background-color: transparent;
+}
+
+QComboBox#combo_date_filter {
+    background-color: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    padding: 6px 12px;
+    color: #1E293B;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+QComboBox#combo_date_filter:hover {
+    border: 1px solid #94A3B8;
+    background-color: #FFFFFF;
+}
+
+QComboBox#combo_date_filter:focus,
+QComboBox#combo_date_filter:on {
+    border: 1px solid #2563EB;
+}
+
+QComboBox#combo_date_filter::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 26px;
+    border: none;
+    background-color: transparent;
+}
+
+QComboBox#combo_date_filter QAbstractItemView {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    color: #1E293B;
+    selection-background-color: #EFF6FF;
+    selection-color: #1E293B;
+    outline: none;
+    padding: 4px;
+}
+
+QPushButton#btn_quick_pos {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QPushButton#btn_quick_pos:hover {
+    background-color: #1D4ED8;
+}
+
+QPushButton#btn_quick_pos:pressed {
+    background-color: #1E40AF;
+}
+
+/* KPI Cards with clear top accent strip */
+QFrame#kpi_card_revenue,
+QFrame#kpi_card_orders,
+QFrame#kpi_card_low_stock,
+QFrame#kpi_card_new_customers {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+}
+
+QFrame#kpi_card_revenue {
+    border-top: 3px solid #16A34A;
+}
+
+QFrame#kpi_card_orders {
+    border-top: 3px solid #2563EB;
+}
+
+QFrame#kpi_card_low_stock {
+    border-top: 3px solid #DC2626;
+}
+
+QFrame#kpi_card_new_customers {
+    border-top: 3px solid #7C3AED;
+}
+
+QLabel#lbl_kpi_revenue_title,
+QLabel#lbl_kpi_orders_title,
+QLabel#lbl_kpi_low_stock_title,
+QLabel#lbl_kpi_customers_title {
+    color: #64748B;
+    font-size: 12px;
+    font-weight: 600;
+    background-color: transparent;
+}
+
+QLabel#lbl_kpi_revenue_value,
+QLabel#lbl_kpi_orders_value,
+QLabel#lbl_kpi_customers_value {
+    color: #0F172A;
+    font-size: 24px;
+    font-weight: 800;
+    background-color: transparent;
+}
+
+QLabel#lbl_kpi_low_stock_value {
+    color: #DC2626;
+    font-size: 24px;
+    font-weight: 800;
+    background-color: transparent;
+}
+
+QLabel#lbl_revenue_badge {
+    background-color: #DCFCE7;
+    color: #15803D;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+QLabel#lbl_orders_badge {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+QLabel#lbl_stock_alert_tag {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+QLabel#lbl_customers_badge {
+    background-color: #EDE9FE;
+    color: #6D28D9;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+QLabel#lbl_kpi_revenue_sub,
+QLabel#lbl_kpi_orders_sub,
+QLabel#lbl_kpi_low_stock_sub,
+QLabel#lbl_kpi_customers_sub {
+    color: #64748B;
+    font-size: 12px;
+    font-weight: 400;
+    background-color: transparent;
+}
+
+/* Bottom Split Cards */
+QFrame#card_top_products,
+QFrame#card_low_stock {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+}
+
+QLabel#lbl_top_products_title,
+QLabel#lbl_low_stock_title {
+    color: #0F172A;
+    font-size: 15px;
+    font-weight: 700;
+    background-color: transparent;
+}
+
+QLabel#lbl_top_products_meta {
+    background-color: #EFF6FF;
+    color: #2563EB;
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+QLabel#lbl_low_stock_badge {
+    background-color: #FEE2E2;
+    color: #DC2626;
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Top Products Table */
+QTableWidget#table_top_products {
+    background-color: #FFFFFF;
+    alternate-background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    gridline-color: #F1F5F9;
+    color: #1E293B;
+    font-size: 13px;
+    selection-background-color: #EFF6FF;
+    selection-color: #0F172A;
+    outline: none;
+}
+
+QTableWidget#table_top_products::item {
+    padding: 8px 12px;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+QTableWidget#table_top_products QHeaderView::section {
+    background-color: #F8FAFC;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 10px 12px;
+    border: none;
+    border-bottom: 1px solid #E2E8F0;
+    text-align: left;
+}
+
+/* Low Stock List */
+QListWidget#list_low_stock {
+    background-color: #FFFFFF;
+    border: 1px solid #F1F5F9;
+    border-radius: 8px;
+    color: #1E293B;
+    font-size: 13px;
+    padding: 4px;
+    outline: none;
+}
+
+QListWidget#list_low_stock::item {
+    padding: 11px 12px;
+    margin-bottom: 4px;
+    background-color: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-radius: 6px;
+    color: #7F1D1D;
+    font-weight: 500;
+}
+
+QListWidget#list_low_stock::item:hover {
+    background-color: #FEE2E2;
+}
+
+QListWidget#list_low_stock::item:selected {
+    background-color: #FEE2E2;
+    color: #7F1D1D;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="main_root_layout">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="sidebar_frame">
+      <property name="minimumSize">
+       <size>
+        <width>220</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>220</width>
+        <height>16777215</height>
+       </size>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::NoFrame</enum>
+      </property>
+      <layout class="QVBoxLayout" name="sidebar_layout">
+       <property name="spacing">
+        <number>6</number>
+       </property>
+       <property name="leftMargin">
+        <number>14</number>
+       </property>
+       <property name="topMargin">
+        <number>20</number>
+       </property>
+       <property name="rightMargin">
+        <number>14</number>
+       </property>
+       <property name="bottomMargin">
+        <number>18</number>
+       </property>
+       <item>
+        <layout class="QHBoxLayout" name="sidebar_brand_layout">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <property name="leftMargin">
+          <number>6</number>
+         </property>
+         <property name="bottomMargin">
+          <number>16</number>
+         </property>
+         <item>
+          <widget class="QFrame" name="sidebar_logo_dot">
+           <property name="minimumSize">
+            <size>
+             <width>34</width>
+             <height>34</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>34</width>
+             <height>34</height>
+            </size>
+           </property>
+           <property name="frameShape">
+            <enum>QFrame::NoFrame</enum>
+           </property>
+           <layout class="QHBoxLayout" name="logo_dot_layout">
+            <property name="leftMargin">
+             <number>0</number>
+            </property>
+            <property name="topMargin">
+             <number>0</number>
+            </property>
+            <property name="rightMargin">
+             <number>0</number>
+            </property>
+            <property name="bottomMargin">
+             <number>0</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="lbl_logo_mark">
+              <property name="text">
+               <string>NT</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <layout class="QVBoxLayout" name="brand_text_stack">
+           <property name="spacing">
+            <number>1</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="lbl_app_title">
+             <property name="text">
+              <string>NGOCTHANH</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="lbl_app_tagline">
+             <property name="text">
+              <string>POS &amp; INVENTORY</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QLabel" name="lbl_nav_section">
+         <property name="text">
+          <string>MENU CHÍNH</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_nav_dashboard">
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>Tổng quan</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="checked">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_nav_sales">
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>Bán hàng POS</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_nav_products">
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>Kho sản phẩm</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_nav_orders">
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>Đơn hàng</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_nav_customers">
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>Khách hàng</string>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="sidebar_vertical_spacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+       <item>
+        <widget class="QFrame" name="sidebar_divider">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>1</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>1</height>
+          </size>
+         </property>
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QFrame" name="user_badge_frame">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <layout class="QHBoxLayout" name="user_badge_layout">
+          <property name="spacing">
+           <number>8</number>
+          </property>
+          <property name="leftMargin">
+           <number>10</number>
+          </property>
+          <property name="topMargin">
+           <number>10</number>
+          </property>
+          <property name="rightMargin">
+           <number>10</number>
+          </property>
+          <property name="bottomMargin">
+           <number>10</number>
+          </property>
+          <item>
+           <widget class="QFrame" name="user_status_dot">
+            <property name="minimumSize">
+             <size>
+              <width>8</width>
+              <height>8</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>8</width>
+              <height>8</height>
+             </size>
+            </property>
+            <property name="frameShape">
+             <enum>QFrame::NoFrame</enum>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lbl_user_badge">
+            <property name="text">
+             <string>Admin • Ca sáng</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btn_logout">
+         <property name="cursor">
+          <cursorShape>PointingHandCursor</cursorShape>
+         </property>
+         <property name="text">
+          <string>Đăng xuất</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QStackedWidget" name="stackedWidget">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="page_dashboard">
+       <layout class="QVBoxLayout" name="page_dashboard_layout">
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QFrame" name="top_header_bar">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>60</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>16777215</width>
+            <height>60</height>
+           </size>
+          </property>
+          <property name="frameShape">
+           <enum>QFrame::NoFrame</enum>
+          </property>
+          <layout class="QHBoxLayout" name="top_header_layout">
+           <property name="spacing">
+            <number>12</number>
+           </property>
+           <property name="leftMargin">
+            <number>24</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>24</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+           <item>
+            <layout class="QVBoxLayout" name="header_title_stack">
+             <property name="spacing">
+              <number>1</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="lbl_page_title">
+               <property name="text">
+                <string>Tổng Quan Hoạt Động</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="lbl_page_subtitle">
+               <property name="text">
+                <string>Theo dõi doanh thu, đơn hàng và cảnh báo tồn kho NgocThanh</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <spacer name="top_header_spacer">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QComboBox" name="combo_date_filter">
+             <property name="minimumSize">
+              <size>
+               <width>140</width>
+               <height>36</height>
+              </size>
+             </property>
+             <property name="cursor">
+              <cursorShape>PointingHandCursor</cursorShape>
+             </property>
+             <item>
+              <property name="text">
+               <string>Hôm nay</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>7 ngày qua</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Tháng này</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btn_quick_pos">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>36</height>
+              </size>
+             </property>
+             <property name="cursor">
+              <cursorShape>PointingHandCursor</cursorShape>
+             </property>
+             <property name="text">
+              <string>+ Tạo Đơn Mới</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <layout class="QVBoxLayout" name="dashboard_content_layout" stretch="0,1">
+          <property name="spacing">
+           <number>20</number>
+          </property>
+          <property name="leftMargin">
+           <number>24</number>
+          </property>
+          <property name="topMargin">
+           <number>22</number>
+          </property>
+          <property name="rightMargin">
+           <number>24</number>
+          </property>
+          <property name="bottomMargin">
+           <number>24</number>
+          </property>
+          <item>
+           <layout class="QGridLayout" name="kpi_row_layout" columnstretch="1,1,1,1">
+            <property name="horizontalSpacing">
+             <number>16</number>
+            </property>
+            <property name="verticalSpacing">
+             <number>0</number>
+            </property>
+            <item row="0" column="0">
+             <widget class="QFrame" name="kpi_card_revenue">
+              <property name="frameShape">
+               <enum>QFrame::NoFrame</enum>
+              </property>
+              <layout class="QVBoxLayout" name="kpi_revenue_layout">
+               <property name="spacing">
+                <number>8</number>
+               </property>
+               <property name="leftMargin">
+                <number>18</number>
+               </property>
+               <property name="topMargin">
+                <number>16</number>
+               </property>
+               <property name="rightMargin">
+                <number>18</number>
+               </property>
+               <property name="bottomMargin">
+                <number>16</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="lbl_kpi_revenue_title">
+                 <property name="text">
+                  <string>Doanh thu hôm nay</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lbl_kpi_revenue_value">
+                 <property name="text">
+                  <string>18.450.000đ</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="kpi_revenue_badge_row">
+                 <property name="spacing">
+                  <number>8</number>
+                 </property>
+                 <item>
+                  <widget class="QLabel" name="lbl_revenue_badge">
+                   <property name="text">
+                    <string>+12.5%</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="lbl_kpi_revenue_sub">
+                   <property name="text">
+                    <string>so với hôm qua</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="kpi_revenue_sub_spacer">
+                   <property name="orientation">
+                    <enum>Qt::Horizontal</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>10</width>
+                     <height>10</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <widget class="QFrame" name="kpi_card_orders">
+              <property name="frameShape">
+               <enum>QFrame::NoFrame</enum>
+              </property>
+              <layout class="QVBoxLayout" name="kpi_orders_layout">
+               <property name="spacing">
+                <number>8</number>
+               </property>
+               <property name="leftMargin">
+                <number>18</number>
+               </property>
+               <property name="topMargin">
+                <number>16</number>
+               </property>
+               <property name="rightMargin">
+                <number>18</number>
+               </property>
+               <property name="bottomMargin">
+                <number>16</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="lbl_kpi_orders_title">
+                 <property name="text">
+                  <string>Đơn hàng đã bán</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lbl_kpi_orders_value">
+                 <property name="text">
+                  <string>34 đơn</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="kpi_orders_badge_row">
+                 <property name="spacing">
+                  <number>8</number>
+                 </property>
+                 <item>
+                  <widget class="QLabel" name="lbl_orders_badge">
+                   <property name="text">
+                    <string>POS</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="lbl_kpi_orders_sub">
+                   <property name="text">
+                    <string>Đã thanh toán</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="kpi_orders_sub_spacer">
+                   <property name="orientation">
+                    <enum>Qt::Horizontal</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>10</width>
+                     <height>10</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item row="0" column="2">
+             <widget class="QFrame" name="kpi_card_low_stock">
+              <property name="frameShape">
+               <enum>QFrame::NoFrame</enum>
+              </property>
+              <layout class="QVBoxLayout" name="kpi_low_stock_layout">
+               <property name="spacing">
+                <number>8</number>
+               </property>
+               <property name="leftMargin">
+                <number>18</number>
+               </property>
+               <property name="topMargin">
+                <number>16</number>
+               </property>
+               <property name="rightMargin">
+                <number>18</number>
+               </property>
+               <property name="bottomMargin">
+                <number>16</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="lbl_kpi_low_stock_title">
+                 <property name="text">
+                  <string>Sản phẩm sắp hết hàng</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lbl_kpi_low_stock_value">
+                 <property name="text">
+                  <string>7 mã SKU</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="kpi_stock_badge_row">
+                 <property name="spacing">
+                  <number>8</number>
+                 </property>
+                 <item>
+                  <widget class="QLabel" name="lbl_stock_alert_tag">
+                   <property name="text">
+                    <string>Cảnh báo</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="lbl_kpi_low_stock_sub">
+                   <property name="text">
+                    <string>Cần nhập bổ sung</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="kpi_stock_sub_spacer">
+                   <property name="orientation">
+                    <enum>Qt::Horizontal</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>10</width>
+                     <height>10</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item row="0" column="3">
+             <widget class="QFrame" name="kpi_card_new_customers">
+              <property name="frameShape">
+               <enum>QFrame::NoFrame</enum>
+              </property>
+              <layout class="QVBoxLayout" name="kpi_customers_layout">
+               <property name="spacing">
+                <number>8</number>
+               </property>
+               <property name="leftMargin">
+                <number>18</number>
+               </property>
+               <property name="topMargin">
+                <number>16</number>
+               </property>
+               <property name="rightMargin">
+                <number>18</number>
+               </property>
+               <property name="bottomMargin">
+                <number>16</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="lbl_kpi_customers_title">
+                 <property name="text">
+                  <string>Khách hàng mới</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="lbl_kpi_customers_value">
+                 <property name="text">
+                  <string>12 khách</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="kpi_customers_badge_row">
+                 <property name="spacing">
+                  <number>8</number>
+                 </property>
+                 <item>
+                  <widget class="QLabel" name="lbl_customers_badge">
+                   <property name="text">
+                    <string>Tích điểm</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="lbl_kpi_customers_sub">
+                   <property name="text">
+                    <string>Thành viên mới</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="kpi_customers_sub_spacer">
+                   <property name="orientation">
+                    <enum>Qt::Horizontal</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>10</width>
+                     <height>10</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="bottom_split_layout" stretch="62,38">
+            <property name="spacing">
+             <number>20</number>
+            </property>
+            <item>
+             <widget class="QFrame" name="card_top_products">
+              <property name="frameShape">
+               <enum>QFrame::NoFrame</enum>
+              </property>
+              <layout class="QVBoxLayout" name="card_top_products_layout">
+               <property name="spacing">
+                <number>14</number>
+               </property>
+               <property name="leftMargin">
+                <number>20</number>
+               </property>
+               <property name="topMargin">
+                <number>18</number>
+               </property>
+               <property name="rightMargin">
+                <number>20</number>
+               </property>
+               <property name="bottomMargin">
+                <number>18</number>
+               </property>
+               <item>
+                <layout class="QHBoxLayout" name="top_products_header_row">
+                 <item>
+                  <widget class="QLabel" name="lbl_top_products_title">
+                   <property name="text">
+                    <string>Top Sản Phẩm Bán Chạy</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="top_products_header_spacer">
+                   <property name="orientation">
+                    <enum>Qt::Horizontal</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>40</width>
+                     <height>20</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="lbl_top_products_meta">
+                   <property name="text">
+                    <string>Thời gian thực</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <widget class="QTableWidget" name="table_top_products">
+                 <property name="editTriggers">
+                  <set>QAbstractItemView::NoEditTriggers</set>
+                 </property>
+                 <property name="alternatingRowColors">
+                  <bool>true</bool>
+                 </property>
+                 <property name="selectionMode">
+                  <enum>QAbstractItemView::SingleSelection</enum>
+                 </property>
+                 <property name="selectionBehavior">
+                  <enum>QAbstractItemView::SelectRows</enum>
+                 </property>
+                 <property name="showGrid">
+                  <bool>false</bool>
+                 </property>
+                 <attribute name="horizontalHeaderDefaultSectionSize">
+                  <number>118</number>
+                 </attribute>
+                 <attribute name="horizontalHeaderHighlightSections">
+                  <bool>false</bool>
+                 </attribute>
+                 <attribute name="horizontalHeaderStretchLastSection">
+                  <bool>true</bool>
+                 </attribute>
+                 <attribute name="verticalHeaderVisible">
+                  <bool>false</bool>
+                 </attribute>
+                 <attribute name="verticalHeaderDefaultSectionSize">
+                  <number>44</number>
+                 </attribute>
+                 <column>
+                  <property name="text">
+                   <string>Mã SKU</string>
+                  </property>
+                 </column>
+                 <column>
+                  <property name="text">
+                   <string>Tên dụng cụ / Trang phục</string>
+                  </property>
+                 </column>
+                 <column>
+                  <property name="text">
+                   <string>Danh mục</string>
+                  </property>
+                 </column>
+                 <column>
+                  <property name="text">
+                   <string>Đã bán</string>
+                  </property>
+                 </column>
+                 <column>
+                  <property name="text">
+                   <string>Doanh thu</string>
+                  </property>
+                 </column>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QFrame" name="card_low_stock">
+              <property name="frameShape">
+               <enum>QFrame::NoFrame</enum>
+              </property>
+              <layout class="QVBoxLayout" name="card_low_stock_layout">
+               <property name="spacing">
+                <number>14</number>
+               </property>
+               <property name="leftMargin">
+                <number>20</number>
+               </property>
+               <property name="topMargin">
+                <number>18</number>
+               </property>
+               <property name="rightMargin">
+                <number>20</number>
+               </property>
+               <property name="bottomMargin">
+                <number>18</number>
+               </property>
+               <item>
+                <layout class="QHBoxLayout" name="low_stock_header_row">
+                 <item>
+                  <widget class="QLabel" name="lbl_low_stock_title">
+                   <property name="text">
+                    <string>Cảnh Báo Tồn Kho Thấp</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <spacer name="low_stock_header_spacer">
+                   <property name="orientation">
+                    <enum>Qt::Horizontal</enum>
+                   </property>
+                   <property name="sizeHint" stdset="0">
+                    <size>
+                     <width>20</width>
+                     <height>20</height>
+                    </size>
+                   </property>
+                  </spacer>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="lbl_low_stock_badge">
+                   <property name="text">
+                    <string>7 SKU</string>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <widget class="QListWidget" name="list_low_stock">
+                 <property name="wordWrap">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="page_sales">
+       <layout class="QVBoxLayout" name="page_sales_layout"/>
+      </widget>
+      <widget class="QWidget" name="page_products">
+       <layout class="QVBoxLayout" name="page_products_layout"/>
+      </widget>
+      <widget class="QWidget" name="page_orders">
+       <layout class="QVBoxLayout" name="page_orders_layout"/>
+      </widget>
+      <widget class="QWidget" name="page_customers">
+       <layout class="QVBoxLayout" name="page_customers_layout"/>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
